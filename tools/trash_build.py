@@ -186,7 +186,9 @@ def main():
             c = fn()
             if c.cid == "taichung":   # 臺中資料沒有順序欄，依時間排
                 c.stops.sort(key=lambda s: (s[0], s[6] or "99:99"))
-                for i, s2 in enumerate(c.stops): pass
+                cnt = {}
+                for s2 in c.stops:
+                    cnt[s2[0]] = cnt.get(s2[0], 0) + 1; s2[1] = cnt[s2[0]]
             else:
                 c.stops.sort(key=lambda s: (s[0], s[1], s[6]))
             n = len(c.stops)
