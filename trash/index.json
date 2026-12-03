@@ -1,0 +1,132 @@
+{
+ "v": "20261203",
+ "updated": "2026-12-03 13:56",
+ "days": "日一二三四五六",
+ "cities": [
+  {
+   "id": "taipei",
+   "name": "臺北市",
+   "en": "Taipei",
+   "file": "taipei.json",
+   "n": 4012,
+   "routes": 485,
+   "coords": 1.0,
+   "sha": "f5d93bd5b65f",
+   "v": "20261203",
+   "live": ""
+  },
+  {
+   "id": "ntpc",
+   "name": "新北市",
+   "en": "New Taipei",
+   "file": "ntpc.json",
+   "n": 26521,
+   "routes": 647,
+   "coords": 1.0,
+   "sha": "bdf65aa67639",
+   "v": "20261203",
+   "live": "ntpc"
+  },
+  {
+   "id": "taichung",
+   "name": "臺中市",
+   "en": "Taichung",
+   "file": "taichung.json",
+   "n": 20090,
+   "routes": 374,
+   "coords": 0.0,
+   "sha": "8497935fc79f",
+   "v": "20261203",
+   "live": "taichung"
+  },
+  {
+   "id": "hsinchu_city",
+   "name": "新竹市",
+   "en": "Hsinchu City",
+   "file": "hsinchu_city.json",
+   "n": 3406,
+   "routes": 139,
+   "coords": 0.0,
+   "sha": "0a74c0cddc8b",
+   "v": "20261203",
+   "live": ""
+  },
+  {
+   "id": "keelung",
+   "name": "基隆市",
+   "en": "Keelung",
+   "file": "keelung.json",
+   "n": 1868,
+   "routes": 92,
+   "coords": 1.0,
+   "sha": "18551251fb2b",
+   "v": "20261203",
+   "live": ""
+  },
+  {
+   "id": "yilan",
+   "name": "宜蘭縣",
+   "en": "Yilan",
+   "file": "yilan.json",
+   "n": 2290,
+   "routes": 117,
+   "coords": 1.0,
+   "sha": "cdc22850a035",
+   "v": "20261203",
+   "live": ""
+  }
+ ],
+ "live": {
+  "ntpc": {
+   "name": "新北市",
+   "url": "https://data.ntpc.gov.tw/api/datasets/28ab4122-60e1-4065-98e5-abccb69aaca6/csv/file",
+   "fmt": "csv",
+   "match": "lineid",
+   "fields": {
+    "key": "lineid",
+    "car": "car",
+    "time": "time",
+    "lat": "latitude",
+    "lng": "longitude"
+   },
+   "every": 120
+  },
+  "taichung": {
+   "name": "臺中市",
+   "url": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=c923ad20-2ec6-43b9-b3ab-54527e99f7bc",
+   "fmt": "json",
+   "match": "car",
+   "fields": {
+    "key": "car",
+    "car": "car",
+    "time": "time",
+    "lat": "Y",
+    "lng": "X"
+   },
+   "every": 600
+  },
+  "kaohsiung": {
+   "name": "高雄市",
+   "url": "https://openapi.kcg.gov.tw/Api/Service/Get/aaf4ce4b-4ca8-43de-bfaf-6dc97e89cac0",
+   "fmt": "json",
+   "match": "car",
+   "note": "高雄、臺南伺服器只接受台灣網路，App 端在台灣可直接讀；格式待 App 開發時確認",
+   "every": 120
+  },
+  "kaohsiung_eta": {
+   "name": "高雄市（到點時間預估）",
+   "url": "https://openapi.kcg.gov.tw/Api/Service/Get/14fe516d-ac62-4905-9325-70daae7616bd",
+   "fmt": "json",
+   "every": 120
+  },
+  "tainan": {
+   "name": "臺南市",
+   "url": "https://soa.tainan.gov.tw/Api/Service/Get/2c8a70d5-06f2-4353-9e92-c40d33bcd969",
+   "fmt": "json",
+   "match": "car",
+   "every": 120
+  }
+ },
+ "license": "政府資料開放授權條款-第1版；資料來源：各縣市政府環境保護局（政府資料開放平臺 data.gov.tw）",
+ "note": "收運日依序為日一二三四五六；臺北、新竹市、基隆的一般垃圾收運日依市府公告（週三、週日停收）"
+}
