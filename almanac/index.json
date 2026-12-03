@@ -1,0 +1,295 @@
+{
+ "v": 1,
+ "rules": "建除十二神＋黃道黑道＋月破＋四離四絕；吉時＝黃道時；沖煞依日支；喜神財神福神依日干（tools/almanac_build.py）",
+ "years": [
+  {
+   "year": 2025,
+   "file": "2025.json",
+   "sha": "dd6c1eeddbb5",
+   "bytes": 133563
+  },
+  {
+   "year": 2026,
+   "file": "2026.json",
+   "sha": "0dfc8002ffde",
+   "bytes": 133305
+  },
+  {
+   "year": 2027,
+   "file": "2027.json",
+   "sha": "df4c20f0936d",
+   "bytes": 133516
+  },
+  {
+   "year": 2028,
+   "file": "2028.json",
+   "sha": "9f0b8e34e39d",
+   "bytes": 133816
+  },
+  {
+   "year": 2029,
+   "file": "2029.json",
+   "sha": "f9873fe475cc",
+   "bytes": 133381
+  },
+  {
+   "year": 2030,
+   "file": "2030.json",
+   "sha": "6d45d2610702",
+   "bytes": 133483
+  },
+  {
+   "year": 2031,
+   "file": "2031.json",
+   "sha": "fbcda660a361",
+   "bytes": 133366
+  },
+  {
+   "year": 2032,
+   "file": "2032.json",
+   "sha": "ea576d0cfb43",
+   "bytes": 133863
+  },
+  {
+   "year": 2033,
+   "file": "2033.json",
+   "sha": "8d190a0d56f0",
+   "bytes": 133484
+  },
+  {
+   "year": 2034,
+   "file": "2034.json",
+   "sha": "78c0a9c1b4c7",
+   "bytes": 133505
+  },
+  {
+   "year": 2035,
+   "file": "2035.json",
+   "sha": "d35b0aa236d6",
+   "bytes": 133571
+  }
+ ],
+ "hours": [
+  "子時",
+  "丑時",
+  "寅時",
+  "卯時",
+  "辰時",
+  "巳時",
+  "午時",
+  "未時",
+  "申時",
+  "酉時",
+  "戌時",
+  "亥時"
+ ],
+ "hours_range": [
+  "23-01",
+  "01-03",
+  "03-05",
+  "05-07",
+  "07-09",
+  "09-11",
+  "11-13",
+  "13-15",
+  "15-17",
+  "17-19",
+  "19-21",
+  "21-23"
+ ],
+ "animal": [
+  "鼠",
+  "牛",
+  "虎",
+  "兔",
+  "龍",
+  "蛇",
+  "馬",
+  "羊",
+  "猴",
+  "雞",
+  "狗",
+  "豬"
+ ],
+ "animal_en": [
+  "Rat",
+  "Ox",
+  "Tiger",
+  "Rabbit",
+  "Dragon",
+  "Snake",
+  "Horse",
+  "Goat",
+  "Monkey",
+  "Rooster",
+  "Dog",
+  "Pig"
+ ],
+ "terms_en": {
+  "祭祀": "Worship",
+  "祈福": "Pray for blessings",
+  "出行": "Travel",
+  "上任": "Take office",
+  "會友": "Meet friends",
+  "求財": "Seek wealth",
+  "沐浴": "Bathe",
+  "掃舍": "Clean house",
+  "求醫": "Seek medical care",
+  "解除": "Remove obstacles",
+  "開市": "Open business",
+  "交易": "Trade",
+  "納財": "Receive wealth",
+  "立券": "Sign contracts",
+  "修飾垣牆": "Repair walls",
+  "平治道塗": "Repair roads",
+  "嫁娶": "Marriage",
+  "訂盟": "Engagement",
+  "納采": "Betrothal gifts",
+  "入宅": "Move into new home",
+  "移徙": "Move house",
+  "安床": "Set up bed",
+  "捕捉": "Catch pests",
+  "修造": "Renovate",
+  "破屋壞垣": "Demolish",
+  "動土": "Break ground",
+  "入學": "Start school",
+  "栽種": "Planting",
+  "安葬": "Burial",
+  "築堤": "Build embankments",
+  "補垣": "Mend walls",
+  "開倉": "Open granary",
+  "破土": "Dig ground",
+  "遠行": "Long journey",
+  "訴訟": "Lawsuits",
+  "登高": "Climb heights",
+  "行船": "Sail",
+  "諸事不宜": "Avoid major events"
+ },
+ "jieqi_en": {
+  "冬至": "Winter Solstice",
+  "小寒": "Minor Cold",
+  "大寒": "Major Cold",
+  "立春": "Start of Spring",
+  "雨水": "Rain Water",
+  "驚蟄": "Awakening of Insects",
+  "春分": "Spring Equinox",
+  "清明": "Clear and Bright",
+  "穀雨": "Grain Rain",
+  "立夏": "Start of Summer",
+  "小滿": "Grain Buds",
+  "芒種": "Grain in Ear",
+  "夏至": "Summer Solstice",
+  "小暑": "Minor Heat",
+  "大暑": "Major Heat",
+  "立秋": "Start of Autumn",
+  "處暑": "End of Heat",
+  "白露": "White Dew",
+  "秋分": "Autumn Equinox",
+  "寒露": "Cold Dew",
+  "霜降": "Frost's Descent",
+  "立冬": "Start of Winter",
+  "小雪": "Minor Snow",
+  "大雪": "Major Snow"
+ },
+ "jianchu_en": {
+  "建": "Establish",
+  "除": "Remove",
+  "滿": "Full",
+  "平": "Balance",
+  "定": "Stable",
+  "執": "Initiate",
+  "破": "Destruction",
+  "危": "Danger",
+  "成": "Success",
+  "收": "Receive",
+  "開": "Open",
+  "閉": "Close"
+ },
+ "shen_en": {
+  "青龍": "Azure Dragon",
+  "明堂": "Bright Hall",
+  "天刑": "Heavenly Punishment",
+  "朱雀": "Vermilion Bird",
+  "金匱": "Golden Coffer",
+  "天德": "Heavenly Virtue",
+  "白虎": "White Tiger",
+  "玉堂": "Jade Hall",
+  "天牢": "Heavenly Prison",
+  "玄武": "Black Tortoise",
+  "司命": "Life Governor",
+  "勾陳": "Curved Array"
+ },
+ "fest_en": {
+  "春節": "Lunar New Year",
+  "天公生": "Jade Emperor's Birthday",
+  "元宵節": "Lantern Festival",
+  "土地公生．頭牙": "Earth God's Birthday",
+  "觀音誕辰": "Guanyin's Birthday",
+  "媽祖誕辰": "Mazu's Birthday",
+  "浴佛節": "Buddha's Birthday",
+  "端午節": "Dragon Boat Festival",
+  "觀音成道": "Guanyin Enlightenment Day",
+  "關公誕辰": "Guan Gong's Birthday",
+  "七夕": "Qixi Festival",
+  "中元節": "Ghost Festival",
+  "中秋節": "Mid-Autumn Festival",
+  "重陽節": "Double Ninth Festival",
+  "觀音出家": "Guanyin Renunciation Day",
+  "臘八節": "Laba Festival",
+  "尾牙": "Weiya (year-end feast)",
+  "送神": "Seeing off the Kitchen God",
+  "除夕": "Lunar New Year's Eve",
+  "初一": "1st of lunar month",
+  "十五": "15th of lunar month",
+  "元旦": "New Year's Day",
+  "和平紀念日": "Peace Memorial Day",
+  "兒童節": "Children's Day",
+  "勞動節": "Labor Day",
+  "國慶日": "National Day (Taiwan)",
+  "聖誕節": "Christmas",
+  "清明節": "Tomb Sweeping Day"
+ },
+ "dir_en": {
+  "東": "E",
+  "南": "S",
+  "西": "W",
+  "北": "N",
+  "東北": "NE",
+  "東南": "SE",
+  "西北": "NW",
+  "西南": "SW"
+ },
+ "note_en": {
+  "黃道吉日": "Auspicious (Yellow Path) day",
+  "黑道日": "Black Path day",
+  "月破": "Month Breaker day",
+  "四絕日": "Four Extinction day",
+  "四離日": "Four Separation day"
+ },
+ "events": {
+  "入宅": [
+   "入宅",
+   "移徙"
+  ],
+  "嫁娶": [
+   "嫁娶"
+  ],
+  "開市": [
+   "開市"
+  ],
+  "動土": [
+   "動土"
+  ],
+  "安床": [
+   "安床"
+  ],
+  "出行": [
+   "出行"
+  ],
+  "交易": [
+   "交易",
+   "納財"
+  ]
+ },
+ "license": "依傳統規則推算，僅供參考；自由數位科技"
+}
