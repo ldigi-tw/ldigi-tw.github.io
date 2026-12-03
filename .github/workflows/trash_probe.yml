@@ -1,9 +1,0 @@
-name: 垃圾車資料格式探測（暫時）
-on:
-  workflow_dispatch:
-jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - run: python3 tools/trash_probe.py

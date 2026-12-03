@@ -1,0 +1,21 @@
+name: 垃圾車班表資料更新
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 19 * * *"   # 每天台灣時間 03:47（錯開測速照相 03:17）
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/trash_build.py
+      - name: 有變動才提交
+        run: |
+          git config user.name "trash-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add trash/
+          git diff --cached --quiet || git commit -m "data: 垃圾車班表更新 $(date -u +%F)"
+          git pull --rebase -q || true
+          git push
