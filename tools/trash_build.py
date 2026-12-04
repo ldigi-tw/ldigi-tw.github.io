@@ -300,7 +300,8 @@ def tainan():
     return c
 
 CITIES = [("taipei", taipei), ("ntpc", ntpc), ("taichung", taichung), ("hsinchu_city", hsinchu), ("keelung", keelung), ("yilan", yilan)]
-# 桃園、高雄、臺南的伺服器從 GitHub 雲端（美國）連不到 → 由 jimmy-ios 的 Mac M1 排程（trash-tw.yml）以 TRASH_SET=tw 執行
+# 備用（目前停用，董事長 2026-12-05 決定先維持 6 縣市）：桃園、高雄、臺南從 GitHub 雲端連不到，
+# 需在台灣網路以 TRASH_SET=tw 執行；網址尚未實測。沒有排程會跑這組。
 CITIES_TW = [("taoyuan", taoyuan), ("kaohsiung", kaohsiung), ("tainan", tainan)]
 
 # App 直接讀的即時位置 API（不經過我們的伺服器；改網址只要改這裡，App 不用發新版）
