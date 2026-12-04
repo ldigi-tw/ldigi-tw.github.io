@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: 抓 7 個縣市（臺北、新北、臺中、新竹市、基隆、宜蘭、桃園）並提交
+      - name: 抓 6 個縣市（臺北、新北、臺中、新竹市、基隆、宜蘭）並提交；桃園、高雄、臺南由 Mac M1
         run: |
           git config user.name "trash-bot"
           git config user.email "actions@users.noreply.github.com"

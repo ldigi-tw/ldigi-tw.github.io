@@ -264,6 +264,8 @@ def taoyuan():
     urls = []
     try: urls += govtw_urls(25888)
     except Exception as e: print("WARN taoyuan data.gov.tw API", e, file=sys.stderr)
+    try: urls += [u for t, u in ckan_urls("https://data.tycg.gov.tw", "垃圾車清運點") if "垃圾" in t]
+    except Exception as e: print("WARN taoyuan tycg", e, file=sys.stderr)
     return generic(c, first_ok(urls))
 
 def kaohsiung():
@@ -297,9 +299,9 @@ def tainan():
         if c.stops: break
     return c
 
-CITIES = [("taipei", taipei), ("ntpc", ntpc), ("taichung", taichung), ("hsinchu_city", hsinchu), ("keelung", keelung), ("yilan", yilan), ("taoyuan", taoyuan)]
-# 高雄、臺南的伺服器只接受台灣網路 → 由 jimmy-ios 的 Mac M1 排程（trash-tw.yml）以 TRASH_SET=tw 執行
-CITIES_TW = [("kaohsiung", kaohsiung), ("tainan", tainan)]
+CITIES = [("taipei", taipei), ("ntpc", ntpc), ("taichung", taichung), ("hsinchu_city", hsinchu), ("keelung", keelung), ("yilan", yilan)]
+# 桃園、高雄、臺南的伺服器從 GitHub 雲端（美國）連不到 → 由 jimmy-ios 的 Mac M1 排程（trash-tw.yml）以 TRASH_SET=tw 執行
+CITIES_TW = [("taoyuan", taoyuan), ("kaohsiung", kaohsiung), ("tainan", tainan)]
 
 # App 直接讀的即時位置 API（不經過我們的伺服器；改網址只要改這裡，App 不用發新版）
 LIVE = {
