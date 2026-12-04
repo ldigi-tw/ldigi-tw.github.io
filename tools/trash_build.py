@@ -160,7 +160,146 @@ def yilan():
         c.stop(ri, m["seq"], name, "", fnum(m["x"].get("緯度")), fnum(m["x"].get("經度")), t, dd, dd, dd)
     return c
 
-CITIES = [("taipei", taipei), ("ntpc", ntpc), ("taichung", taichung), ("hsinchu_city", hsinchu), ("keelung", keelung), ("yilan", yilan)]
+# ---------------- 通用欄位對應（桃園、高雄、臺南資料格式各異，用欄名候選自動對應） ----------------
+WD = {"日": 0, "天": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6}
+
+def pick(x, *names):
+    for n in names:
+        for k in x:
+            if k and k.strip().lower() == n.lower() and str(x[k]).strip(): return str(x[k]).strip()
+    for n in names:
+        for k in x:
+            if k and n.lower() in k.strip().lower() and str(x[k]).strip(): return str(x[k]).strip()
+    return ""
+
+def first_time(s):
+    m = re.search(r"(\d{1,2})[:：](\d{2})", s or "")
+    if m: return f"{int(m.group(1)):02d}:{m.group(2)}"
+    return hhmm(s)
+
+def days_any(s, default=""):
+    """ '一、三、五' / '週二,四' / '2,4,6' / '每日' → 日一二三四五六 """
+    s = s or ""
+    if not s.strip(): return default
+    if "每日" in s or "每天" in s: return "1111111"
+    d = ["0"] * 7; found = False
+    for ch in re.findall(r"[日天一二三四五六]", s):
+        d[WD[ch]] = "1"; found = True
+    if found: return "".join(d)
+    return days_from_list(s) or default
+
+def generic(c, rows, dist_default=""):
+    for x in rows:
+        if not isinstance(x, dict): continue
+        name = pick(x, "清運點名稱", "停留地點", "清運點", "地點", "地址", "name", "caption")
+        if not name: continue
+        dist = pick(x, "行政區", "區別", "鄉鎮市區", "area", "city") or dist_default
+        rname = pick(x, "清運路線名稱", "路線名稱", "路線", "責任區", "linename") or "未標示路線"
+        trip = pick(x, "車次")
+        if trip and trip != rname: rname = f"{rname} 車次{trip}"
+        car = pick(x, "車號", "車牌", "car")
+        ri = c.route(dist, rname, car, car)
+        try: seq = int(float(pick(x, "清運序", "順序", "站序", "rank", "項次") or 0))
+        except Exception: seq = 0
+        seq = seq or c.next_seq(ri)
+        gt = pick(x, "一般垃圾清運時間", "停留時間", "抵達時間", "表定時間", "清運時間", "時間", "time")
+        t = first_time(gt)
+        g = days_any(pick(x, "一般垃圾清運日", "垃圾清運日", "清運日"), STD)
+        rt = pick(x, "資源回收清運時間", "回收日", "資源回收日")
+        r = days_any(rt, STD)
+        ft = pick(x, "廚餘回收清運時間", "廚餘回收日", "廚餘")
+        f = days_any(ft, g)
+        lat = fnum(pick(x, "緯度", "latitude", "lat", "Y"))
+        lng = fnum(pick(x, "經度", "longitude", "lng", "lon", "X"))
+        if lat and lng and lat > lng: lat, lng = lng, lat
+        c.stop(ri, seq, name, pick(x, "村里", "里別", "里", "village"), lat, lng, t, g, r, f)
+    return c
+
+def rows_any(url):
+    b = get(url); t = text(b).lstrip()
+    if t[:1] in "[{":
+        j = json.loads(t)
+        if isinstance(j, dict):
+            for k in ("result", "records", "data", "Data", "value", "Table"):
+                if k in j: j = j[k]; break
+            if isinstance(j, dict) and "records" in j: j = j["records"]
+        return j if isinstance(j, list) else []
+    return list(csv.DictReader(io.StringIO(t)))
+
+def govtw_urls(ds):
+    """ 政府資料開放平臺 API：用資料集編號查出目前的下載網址（網址改了也不用改程式） """
+    j = json.loads(text(get(f"https://data.gov.tw/api/v2/rest/dataset/{ds}")))
+    d = j.get("result", j)
+    out = []
+    for r in d.get("distribution", []) or []:
+        u = r.get("resourceDownloadUrl") or r.get("resourceAccessUrl") or ""
+        fmt = (r.get("resourceFormat") or "").upper()
+        if u: out.append((0 if fmt == "JSON" else 1 if fmt == "CSV" else 2, u))
+    return [u for _, u in sorted(out)]
+
+def ckan_urls(base, q):
+    """ 縣市 CKAN 開放資料平臺：關鍵字找全部資料集的 JSON/CSV 下載網址 """
+    j = json.loads(text(get(f"{base}/api/3/action/package_search?rows=200&q=" + urllib.parse.quote(q))))
+    res = []
+    for p in j.get("result", {}).get("results", []):
+        title = p.get("title", "")
+        best = None
+        for r in p.get("resources", []):
+            fmt = (r.get("format") or "").upper()
+            if fmt in ("JSON", "CSV") and (best is None or fmt == "JSON"): best = r.get("url")
+        if best: res.append((title, best))
+    return res
+
+def first_ok(urls):
+    err = None
+    for u in urls:
+        try:
+            rows = rows_any(u)
+            if rows: return rows
+        except Exception as e: err = e
+    raise RuntimeError(f"沒有可用的下載網址（{err}）")
+
+def taoyuan():
+    c = City("taoyuan", "桃園市", "Taoyuan")
+    urls = []
+    try: urls += govtw_urls(25888)
+    except Exception as e: print("WARN taoyuan data.gov.tw API", e, file=sys.stderr)
+    return generic(c, first_ok(urls))
+
+def kaohsiung():
+    """ 高雄：各區各一份「XX區垃圾清運路線及時間」（含經緯度）。伺服器只接受台灣網路 → 由 Mac M1 執行 """
+    c = City("kaohsiung", "高雄市", "Kaohsiung")
+    sets = [(t, u) for t, u in ckan_urls("https://data.kcg.gov.tw", "垃圾清運路線及時間") if "垃圾清運路線" in t]
+    ok = 0
+    for title, u in sets:
+        m = re.search(r"高雄市(.{1,3}區)", title)
+        try:
+            generic(c, rows_any(u), m.group(1) if m else ""); ok += 1
+        except Exception as e:
+            print("WARN kaohsiung", title, e, file=sys.stderr)
+        time.sleep(0.5)
+    print(f"kaohsiung: {ok}/{len(sets)} 個區的資料集", file=sys.stderr)
+    return c
+
+def tainan():
+    """ 臺南：市府開放資料平臺找垃圾車清運點／路線資料集。伺服器只接受台灣網路 → 由 Mac M1 執行 """
+    c = City("tainan", "臺南市", "Tainan")
+    for q in ("垃圾車 清運點", "垃圾清運路線", "垃圾車路線"):
+        try: sets = ckan_urls("https://data.tainan.gov.tw", q)
+        except Exception as e: print("WARN tainan CKAN", e, file=sys.stderr); continue
+        for title, u in sets:
+            if "垃圾" not in title or "位置" in title and "清運點" not in title: continue
+            try:
+                generic(c, rows_any(u))
+                print("tainan 使用", title, file=sys.stderr)
+            except Exception as e:
+                print("WARN tainan", title, e, file=sys.stderr)
+        if c.stops: break
+    return c
+
+CITIES = [("taipei", taipei), ("ntpc", ntpc), ("taichung", taichung), ("hsinchu_city", hsinchu), ("keelung", keelung), ("yilan", yilan), ("taoyuan", taoyuan)]
+# 高雄、臺南的伺服器只接受台灣網路 → 由 jimmy-ios 的 Mac M1 排程（trash-tw.yml）以 TRASH_SET=tw 執行
+CITIES_TW = [("kaohsiung", kaohsiung), ("tainan", tainan)]
 
 # App 直接讀的即時位置 API（不經過我們的伺服器；改網址只要改這裡，App 不用發新版）
 LIVE = {
@@ -179,8 +318,9 @@ def main():
         try: old = {c["id"]: c for c in json.load(open(idx_path, encoding="utf-8")).get("cities", [])}
         except Exception: pass
     today = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
+    run = CITIES_TW if os.environ.get("TRASH_SET") == "tw" else CITIES
     cities, warn = [], []
-    for cid, fn in CITIES:
+    for cid, fn in run:
         name = cid
         try:
             c = fn()
@@ -212,10 +352,15 @@ def main():
             if cid in old: cities.append(old[cid])
     if not cities:
         print("全部失敗，不更新", file=sys.stderr); sys.exit(1)
+    # 另一台機器負責的縣市（雲端↔Mac M1）原樣保留，不會被這次執行刪掉
+    mine = {cid for cid, _ in run}
+    order = [cid for cid, _ in CITIES + CITIES_TW]
+    cities += [v for k, v in old.items() if k not in mine]
+    cities.sort(key=lambda e: order.index(e["id"]) if e["id"] in order else 99)
     idx = {"v": today.strftime("%Y%m%d"), "updated": today.strftime("%Y-%m-%d %H:%M"), "days": "日一二三四五六",
            "cities": cities, "live": LIVE,
            "license": "政府資料開放授權條款-第1版；資料來源：各縣市政府環境保護局（政府資料開放平臺 data.gov.tw）",
-           "note": "收運日依序為日一二三四五六；臺北、新竹市、基隆的一般垃圾收運日依市府公告（週三、週日停收）"}
+           "note": "收運日依序為日一二三四五六；臺北、新竹市、基隆、桃園、高雄、臺南的一般垃圾收運日若資料未提供，依常見公告（週三、週日停收）；高雄、臺南由台灣網路的 Mac M1 抓取"}
     new = json.dumps(idx, ensure_ascii=False, indent=1)
     oldtxt = open(idx_path, encoding="utf-8").read() if os.path.exists(idx_path) else ""
     strip = lambda s: re.sub(r'"(v|updated)": "[^"]*",?', "", s)

@@ -2,20 +2,29 @@ name: 垃圾車班表資料更新
 on:
   workflow_dispatch:
   schedule:
-    - cron: "47 19 * * *"   # 每天台灣時間 03:47（錯開測速照相 03:17）
+    - cron: "50 15 * * *"   # 每天台灣時間 23:50（董事長 2026-12-04 指定）；高雄、臺南由 jimmy-ios 的 Mac M1 同時段另跑
 permissions:
   contents: write
+concurrency:
+  group: trash-cloud
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: python3 tools/trash_build.py
-      - name: 有變動才提交
+      - name: 抓 7 個縣市（臺北、新北、臺中、新竹市、基隆、宜蘭、桃園）並提交
         run: |
           git config user.name "trash-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add trash/
-          git diff --cached --quiet || git commit -m "data: 垃圾車班表更新 $(date -u +%F)"
-          git pull --rebase -q || true
-          git push
+          # Mac M1 可能同時在推高雄／臺南：推送失敗就重抓最新版、重新產生 index 再推（最多 3 次）
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/trash_build.py
+            git add trash/
+            git diff --cached --quiet && { echo "沒有變動"; exit 0; }
+            git commit -qm "data: 垃圾車班表更新 $(date -u +%F)"
+            git push -q origin HEAD:main && exit 0
+            echo "推送衝突，第 $i 次重試"; sleep 20
+          done
+          exit 1
