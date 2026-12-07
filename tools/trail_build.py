@@ -23,14 +23,19 @@ TILE = 0.1
 AREAS = [(21.85, 120.0, 25.35, 122.05), (23.1, 119.3, 23.8, 119.75), (24.35, 118.15, 24.55, 118.5), (25.9, 119.85, 26.4, 120.55),
          (22.0, 121.4, 22.7, 121.65)]
 CHUNK = 0.5
-OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+            "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 HW = "path|footway|track|steps|bridleway"
 UA = {"User-Agent": "ldigi-trailbook/1.0 (https://ldigi-tw.github.io/)"}
 
 
-def overpass(q):
+class OverpassFail(Exception):
+    pass
+
+
+def overpass(q, tries=8):
     last = None
-    for attempt in range(6):
+    for attempt in range(tries):
         url = OVERPASS[attempt % len(OVERPASS)]
         try:
             req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(), headers=UA)
@@ -39,8 +44,8 @@ def overpass(q):
         except Exception as e:
             last = e
             print("  overpass retry", attempt, type(e).__name__, str(e)[:120], flush=True)
-            time.sleep(20 * (attempt + 1))
-    raise SystemExit(f"Overpass 失敗：{last}")
+            time.sleep(min(15 * (attempt + 1), 90))
+    raise OverpassFail(str(last))
 
 
 def chunks():
@@ -59,10 +64,17 @@ def tile_key(lat, lon):
 
 
 def build_trails():
+    """回傳 (tiles, failed)；某區塊一直失敗就記下來，那區沿用上次的格子檔，不讓整次建置失敗"""
     tiles = {}   # key -> {"n": {id: (lat, lon)}, "w": {way_id: [name, hw, ids]}}
+    failed = []
     for (s, w, n, e) in chunks():
         q = f'[out:json][timeout:240];way["highway"~"^({HW})$"]({s},{w},{n},{e});out geom;'
-        d = overpass(q)
+        try:
+            d = overpass(q)
+        except OverpassFail as ex:
+            print(f"chunk {s},{w}: 失敗，沿用舊資料（{ex}）", flush=True)
+            failed.append((s, w, n, e))
+            continue
         ways = [x for x in d.get("elements", []) if x.get("type") == "way" and x.get("geometry")]
         print(f"chunk {s},{w}: {len(ways)} ways", flush=True)
         for way in ways:
@@ -82,7 +94,7 @@ def build_trails():
                 for nid, g in zip(ids, geom):
                     t["n"][nid] = (round(g["lat"], 6), round(g["lon"], 6))
         time.sleep(3)
-    return tiles
+    return tiles, failed
 
 
 POI_Q = """[out:json][timeout:300];
@@ -150,6 +162,13 @@ def variants(name):
                  x.replace("北峰", "山北峰"), x.replace("南峰", "山南峰"), x.replace("主山北峰", "北峰"), x.replace("主山", "主峰")}
         if x.endswith("山"):
             more.add(x[:-1] + "主峰")
+        for d in "東西南北":
+            if x.startswith(d) and x.endswith("山"):
+                more.add(x[1:] + d + "峰")          # 西合歡山 → 合歡山西峰
+                more.add(x[1:-1] + d + "峰")
+            if x.endswith("山" + d + "峰"):
+                more.add(d + x[:-2])               # 萬東山西峰 → 西萬東山
+                more.add(x[:-3] + d + "山")        # → 萬東西山
     return v | more
 
 
@@ -169,6 +188,45 @@ def match_list(lst, peaks, tag):
         best.setdefault("e", h)
         best["dn"] = name   # 顯示用的標準名稱
     return missing
+
+
+def wiki_coord(name):
+    """OSM 沒有這座山（或名稱不同）時，用中文維基的座標補一個點"""
+    try:
+        u = "https://zh.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
+            {"action": "query", "prop": "coordinates", "titles": name, "redirects": 1, "format": "json"})
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
+            pages = json.loads(r.read()).get("query", {}).get("pages", {})
+        for pg in pages.values():
+            c = (pg.get("coordinates") or [None])[0]
+            if c:
+                return round(c["lat"], 6), round(c["lon"], 6)
+    except Exception as e:
+        print("  wiki coord", name, type(e).__name__)
+    return None
+
+
+def fill_missing(missing, lst, poi, tag):
+    """找不到的用維基座標：200 公尺內有山峰就掛上去，沒有就新增一個點"""
+    h_of = {n: h for n, h in lst}
+    order = {n: i for i, (n, _) in enumerate(lst, 1)}
+    still = []
+    for name in missing:
+        c = wiki_coord(name)
+        if not c:
+            still.append(name)
+            continue
+        near = [p for p in poi if p["t"] == "peak" and abs(p["la"] - c[0]) < 0.002 and abs(p["lo"] - c[1]) < 0.002 and not p.get(tag)]
+        if near:
+            p = near[0]
+        else:
+            p = {"t": "peak", "n": name, "la": c[0], "lo": c[1], "e": h_of[name], "src": "wiki"}
+            poi.append(p)
+        p[tag] = order[name]
+        p["dn"] = name
+        p.setdefault("e", h_of[name])
+        time.sleep(1)
+    return still
 
 
 def fetch_xiaobaiyue(prev):
@@ -219,17 +277,38 @@ def main():
     if xiao:
         open(xp, "w", encoding="utf-8").write(json.dumps(xiao, ensure_ascii=False))
 
-    poi = build_poi()
+    try:
+        poi = build_poi()
+    except OverpassFail as ex:
+        print("地點抓取失敗，沿用舊 poi.json：", ex)
+        poi = json.load(open(os.path.join(OUT, "poi.json"), encoding="utf-8"))["items"] if os.path.exists(os.path.join(OUT, "poi.json")) else []
+        for p in poi:
+            p.pop("b", None); p.pop("s", None)
+        poi = [p for p in poi if p.get("src") != "wiki"]
     peaks = [p for p in poi if p["t"] == "peak"]
-    miss_b = match_list(baiyue, peaks, "b")
-    miss_s = match_list(xiao, peaks, "s") if xiao else []
+    miss_b = fill_missing(match_list(baiyue, peaks, "b"), baiyue, poi, "b")
+    miss_s = fill_missing(match_list(xiao, peaks, "s"), xiao, poi, "s") if xiao else []
     print(f"POI {len(poi)}；百岳找不到 {len(miss_b)}：{miss_b}；小百岳找不到 {len(miss_s)}：{miss_s}")
     poi.sort(key=lambda p: (0 if p.get("b") else 1 if p.get("s") else 2, -(p.get("e") or 0)))
     praw = json.dumps({"v": 1, "items": poi, "baiyue_missing": miss_b, "xiaobaiyue_missing": miss_s}, ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(OUT, "poi.json"), "w", encoding="utf-8").write(praw)
 
-    tiles = build_trails()
+    tiles, failed = build_trails()
+    total = sum(1 for _ in chunks())
+    if len(failed) > total * 0.3:
+        print(f"失敗區塊太多（{len(failed)}/{total}），這次不更新步道格子，只更新地點")
+        raise SystemExit(0)
     old = set(os.listdir(os.path.join(OUT, "tiles")))
+    idx_old = {}
+    try:
+        idx_old = json.load(open(os.path.join(OUT, "index.json"), encoding="utf-8")).get("tiles", {})
+    except Exception:
+        pass
+
+    def in_failed(fn):
+        la, lo = (int(x) for x in fn[:-5].split("_"))
+        la0, lo0 = la * TILE, lo * TILE
+        return any(s - TILE < la0 < n and w - TILE < lo0 < e for s, w, n, e in failed)
     files = {}
     for k, t in sorted(tiles.items()):
         body = {"n": [[i, la, lo] for i, (la, lo) in t["n"].items()], "w": list(t["w"].values())}
@@ -239,6 +318,11 @@ def main():
         files[k] = {"sha": hashlib.sha1(raw.encode()).hexdigest()[:12], "bytes": len(raw.encode()), "w": len(body["w"])}
         old.discard(fn)
     for fn in old:
+        if failed and in_failed(fn):
+            k = fn[:-5]
+            raw = open(os.path.join(OUT, "tiles", fn), encoding="utf-8").read()
+            files[k] = idx_old.get(k) or {"sha": hashlib.sha1(raw.encode()).hexdigest()[:12], "bytes": len(raw.encode()), "w": 0}
+            continue   # 這區這次抓不到，保留上次的
         os.remove(os.path.join(OUT, "tiles", fn))
     idx = {
         "v": 1,
