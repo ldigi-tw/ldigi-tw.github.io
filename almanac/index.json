@@ -1,72 +1,462 @@
 {
- "v": 1,
- "rules": "建除十二神＋黃道黑道＋月破＋四離四絕；吉時＝黃道時；沖煞依日支；喜神財神福神依日干（tools/almanac_build.py）",
+ "v": 2,
+ "rules": "建除十二神＋黃道黑道＋協紀辨方書常用吉神凶煞（天德月德天赦天恩…受死往亡四廢楊公忌…）＋月破四離四絕；吉時＝黃道時；沖煞依日支；喜神財神福神依日干（tools/almanac_build.py）",
  "years": [
   {
    "year": 2025,
    "file": "2025.json",
-   "sha": "dd6c1eeddbb5",
-   "bytes": 133563
+   "sha": "9f0bc3786717",
+   "bytes": 157772
   },
   {
    "year": 2026,
    "file": "2026.json",
-   "sha": "0dfc8002ffde",
-   "bytes": 133305
+   "sha": "affa85a32459",
+   "bytes": 157572
   },
   {
    "year": 2027,
    "file": "2027.json",
-   "sha": "df4c20f0936d",
-   "bytes": 133516
+   "sha": "2deb6dac7e62",
+   "bytes": 157913
   },
   {
    "year": 2028,
    "file": "2028.json",
-   "sha": "9f0b8e34e39d",
-   "bytes": 133816
+   "sha": "c5d79b9f749c",
+   "bytes": 158115
   },
   {
    "year": 2029,
    "file": "2029.json",
-   "sha": "f9873fe475cc",
-   "bytes": 133381
+   "sha": "bd9df9ecbc32",
+   "bytes": 158030
   },
   {
    "year": 2030,
    "file": "2030.json",
-   "sha": "6d45d2610702",
-   "bytes": 133483
+   "sha": "527d45fe4b3c",
+   "bytes": 157610
   },
   {
    "year": 2031,
    "file": "2031.json",
-   "sha": "fbcda660a361",
-   "bytes": 133366
+   "sha": "5d7d8381759d",
+   "bytes": 157829
   },
   {
    "year": 2032,
    "file": "2032.json",
-   "sha": "ea576d0cfb43",
-   "bytes": 133863
+   "sha": "acda43957c7c",
+   "bytes": 158180
   },
   {
    "year": 2033,
    "file": "2033.json",
-   "sha": "8d190a0d56f0",
-   "bytes": 133484
+   "sha": "b87b1be2aaa3",
+   "bytes": 157814
   },
   {
    "year": 2034,
    "file": "2034.json",
-   "sha": "78c0a9c1b4c7",
-   "bytes": 133505
+   "sha": "29bdc8c1b8dd",
+   "bytes": 157916
   },
   {
    "year": 2035,
    "file": "2035.json",
-   "sha": "d35b0aa236d6",
-   "bytes": 133571
+   "sha": "09e5f080eb97",
+   "bytes": 157977
+  },
+  {
+   "year": 2036,
+   "file": "2036.json",
+   "sha": "53e18c031ffb",
+   "bytes": 158092
+  },
+  {
+   "year": 2037,
+   "file": "2037.json",
+   "sha": "587258b19f3f",
+   "bytes": 157688
+  },
+  {
+   "year": 2038,
+   "file": "2038.json",
+   "sha": "fe0c5b17aa3c",
+   "bytes": 157755
+  },
+  {
+   "year": 2039,
+   "file": "2039.json",
+   "sha": "5626392366b6",
+   "bytes": 158052
+  },
+  {
+   "year": 2040,
+   "file": "2040.json",
+   "sha": "3bba6ebec28b",
+   "bytes": 157941
+  },
+  {
+   "year": 2041,
+   "file": "2041.json",
+   "sha": "8195033fcaba",
+   "bytes": 158183
+  },
+  {
+   "year": 2042,
+   "file": "2042.json",
+   "sha": "77e79a2a2300",
+   "bytes": 157888
+  },
+  {
+   "year": 2043,
+   "file": "2043.json",
+   "sha": "ed3f8497e65e",
+   "bytes": 158048
+  },
+  {
+   "year": 2044,
+   "file": "2044.json",
+   "sha": "28d4703e3857",
+   "bytes": 158082
+  },
+  {
+   "year": 2045,
+   "file": "2045.json",
+   "sha": "c3c4a9cd4ec1",
+   "bytes": 157907
+  },
+  {
+   "year": 2046,
+   "file": "2046.json",
+   "sha": "6468d3edfaf4",
+   "bytes": 157490
+  },
+  {
+   "year": 2047,
+   "file": "2047.json",
+   "sha": "bcef517e217b",
+   "bytes": 157592
+  },
+  {
+   "year": 2048,
+   "file": "2048.json",
+   "sha": "af58714d1db8",
+   "bytes": 157937
+  },
+  {
+   "year": 2049,
+   "file": "2049.json",
+   "sha": "6573e1f30581",
+   "bytes": 157679
+  },
+  {
+   "year": 2050,
+   "file": "2050.json",
+   "sha": "35e27600bf55",
+   "bytes": 158071
+  },
+  {
+   "year": 2051,
+   "file": "2051.json",
+   "sha": "25e369a8a707",
+   "bytes": 157849
+  },
+  {
+   "year": 2052,
+   "file": "2052.json",
+   "sha": "60484b0d77fe",
+   "bytes": 158539
+  },
+  {
+   "year": 2053,
+   "file": "2053.json",
+   "sha": "e3232e19c524",
+   "bytes": 157621
+  },
+  {
+   "year": 2054,
+   "file": "2054.json",
+   "sha": "fc9efa34a5a8",
+   "bytes": 157933
+  },
+  {
+   "year": 2055,
+   "file": "2055.json",
+   "sha": "304f90acd330",
+   "bytes": 157933
+  },
+  {
+   "year": 2056,
+   "file": "2056.json",
+   "sha": "21c890159f4a",
+   "bytes": 158183
+  },
+  {
+   "year": 2057,
+   "file": "2057.json",
+   "sha": "c59fa6222b52",
+   "bytes": 157583
+  },
+  {
+   "year": 2058,
+   "file": "2058.json",
+   "sha": "79e41f07c0fe",
+   "bytes": 157897
+  },
+  {
+   "year": 2059,
+   "file": "2059.json",
+   "sha": "834c25dbd5e1",
+   "bytes": 157791
+  },
+  {
+   "year": 2060,
+   "file": "2060.json",
+   "sha": "c50d19a4957d",
+   "bytes": 157945
+  },
+  {
+   "year": 2061,
+   "file": "2061.json",
+   "sha": "7dbfb4676fe2",
+   "bytes": 158277
+  },
+  {
+   "year": 2062,
+   "file": "2062.json",
+   "sha": "0f6a5d091e40",
+   "bytes": 157705
+  },
+  {
+   "year": 2063,
+   "file": "2063.json",
+   "sha": "ea83ec12de8e",
+   "bytes": 157633
+  },
+  {
+   "year": 2064,
+   "file": "2064.json",
+   "sha": "f840d7362008",
+   "bytes": 158318
+  },
+  {
+   "year": 2065,
+   "file": "2065.json",
+   "sha": "acb6ecc36f42",
+   "bytes": 157809
+  },
+  {
+   "year": 2066,
+   "file": "2066.json",
+   "sha": "335b4358d268",
+   "bytes": 158067
+  },
+  {
+   "year": 2067,
+   "file": "2067.json",
+   "sha": "ea47c49d78ea",
+   "bytes": 157812
+  },
+  {
+   "year": 2068,
+   "file": "2068.json",
+   "sha": "323e03ea1f8a",
+   "bytes": 158347
+  },
+  {
+   "year": 2069,
+   "file": "2069.json",
+   "sha": "61b6b639ac2e",
+   "bytes": 157752
+  },
+  {
+   "year": 2070,
+   "file": "2070.json",
+   "sha": "a296db6d62fd",
+   "bytes": 157676
+  },
+  {
+   "year": 2071,
+   "file": "2071.json",
+   "sha": "448782079825",
+   "bytes": 157671
+  },
+  {
+   "year": 2072,
+   "file": "2072.json",
+   "sha": "d03ce5f50488",
+   "bytes": 158420
+  },
+  {
+   "year": 2073,
+   "file": "2073.json",
+   "sha": "fc8157fdacaa",
+   "bytes": 157774
+  },
+  {
+   "year": 2074,
+   "file": "2074.json",
+   "sha": "b1235ca1cb9a",
+   "bytes": 157794
+  },
+  {
+   "year": 2075,
+   "file": "2075.json",
+   "sha": "10746f12ff1b",
+   "bytes": 158031
+  },
+  {
+   "year": 2076,
+   "file": "2076.json",
+   "sha": "954d7cf45958",
+   "bytes": 158157
+  },
+  {
+   "year": 2077,
+   "file": "2077.json",
+   "sha": "f2aa97bb38eb",
+   "bytes": 158265
+  },
+  {
+   "year": 2078,
+   "file": "2078.json",
+   "sha": "963d96b33b4b",
+   "bytes": 157351
+  },
+  {
+   "year": 2079,
+   "file": "2079.json",
+   "sha": "5094cb938c1f",
+   "bytes": 157787
+  },
+  {
+   "year": 2080,
+   "file": "2080.json",
+   "sha": "04a4871f45cc",
+   "bytes": 157850
+  },
+  {
+   "year": 2081,
+   "file": "2081.json",
+   "sha": "314426bec6b7",
+   "bytes": 157564
+  },
+  {
+   "year": 2082,
+   "file": "2082.json",
+   "sha": "8757bb3fb2e3",
+   "bytes": 157947
+  },
+  {
+   "year": 2083,
+   "file": "2083.json",
+   "sha": "38ede64f6f62",
+   "bytes": 157457
+  },
+  {
+   "year": 2084,
+   "file": "2084.json",
+   "sha": "fdeabccb8113",
+   "bytes": 158374
+  },
+  {
+   "year": 2085,
+   "file": "2085.json",
+   "sha": "229e05502553",
+   "bytes": 157908
+  },
+  {
+   "year": 2086,
+   "file": "2086.json",
+   "sha": "5af1187c71fc",
+   "bytes": 157827
+  },
+  {
+   "year": 2087,
+   "file": "2087.json",
+   "sha": "b7340ceda235",
+   "bytes": 157930
+  },
+  {
+   "year": 2088,
+   "file": "2088.json",
+   "sha": "fbccfde5206a",
+   "bytes": 158420
+  },
+  {
+   "year": 2089,
+   "file": "2089.json",
+   "sha": "898e847a0275",
+   "bytes": 157748
+  },
+  {
+   "year": 2090,
+   "file": "2090.json",
+   "sha": "2cac9d4956ce",
+   "bytes": 158028
+  },
+  {
+   "year": 2091,
+   "file": "2091.json",
+   "sha": "f65ba52e084b",
+   "bytes": 157854
+  },
+  {
+   "year": 2092,
+   "file": "2092.json",
+   "sha": "6bdb74c57b15",
+   "bytes": 158098
+  },
+  {
+   "year": 2093,
+   "file": "2093.json",
+   "sha": "a12cc3bde3c2",
+   "bytes": 157716
+  },
+  {
+   "year": 2094,
+   "file": "2094.json",
+   "sha": "6e76e44f95c8",
+   "bytes": 157172
+  },
+  {
+   "year": 2095,
+   "file": "2095.json",
+   "sha": "1cb4c9a11591",
+   "bytes": 157684
+  },
+  {
+   "year": 2096,
+   "file": "2096.json",
+   "sha": "b93f27a6d12a",
+   "bytes": 158418
+  },
+  {
+   "year": 2097,
+   "file": "2097.json",
+   "sha": "a8ea120f9c79",
+   "bytes": 157453
+  },
+  {
+   "year": 2098,
+   "file": "2098.json",
+   "sha": "b2b2b0cc3fd5",
+   "bytes": 158184
+  },
+  {
+   "year": 2099,
+   "file": "2099.json",
+   "sha": "cb64def957dc",
+   "bytes": 157934
+  },
+  {
+   "year": 2100,
+   "file": "2100.json",
+   "sha": "de179cf41687",
+   "bytes": 158255
   }
  ],
  "hours": [
@@ -264,8 +654,59 @@
   "黑道日": "Black Path day",
   "月破": "Month Breaker day",
   "四絕日": "Four Extinction day",
-  "四離日": "Four Separation day"
+  "四離日": "Four Separation day",
+  "受死日": "Receiving Death day",
+  "四廢日": "Four Wastes day",
+  "楊公忌日": "Yang Gong Taboo day",
+  "天赦日": "Heavenly Pardon day",
+  "往亡日": "Going to Ruin day",
+  "月忌日": "Monthly Taboo day"
  },
+ "jishen_en": {
+  "天德": "Heavenly Virtue",
+  "天德合": "Heavenly Virtue Union",
+  "月德": "Monthly Virtue",
+  "月德合": "Monthly Virtue Union",
+  "天赦": "Heavenly Pardon",
+  "天恩": "Heavenly Grace",
+  "月恩": "Monthly Grace",
+  "母倉": "Mother Granary",
+  "四相": "Four Ministers",
+  "時德": "Seasonal Virtue",
+  "天喜": "Heavenly Joy",
+  "天醫": "Heavenly Doctor",
+  "生氣": "Vital Energy",
+  "驛馬": "Post Horse",
+  "三合": "Triple Harmony",
+  "六合": "Six Harmony"
+ },
+ "xiongsha_en": {
+  "月破": "Month Breaker",
+  "月厭": "Monthly Repression",
+  "天罡": "Heavenly Gang",
+  "河魁": "River Chief",
+  "受死": "Receiving Death",
+  "往亡": "Going to Ruin",
+  "歸忌": "Return Taboo",
+  "天賊": "Heavenly Thief",
+  "月刑": "Monthly Punishment",
+  "劫煞": "Robbery Sha",
+  "災煞": "Disaster Sha",
+  "月煞": "Monthly Sha",
+  "四廢": "Four Wastes",
+  "楊公忌": "Yang Gong Taboo",
+  "月忌": "Monthly Taboo",
+  "四離": "Four Separation",
+  "四絕": "Four Extinction"
+ },
+ "big_bad": [
+  "月破",
+  "四離日",
+  "四絕日",
+  "受死日",
+  "四廢日",
+  "楊公忌日"
+ ],
  "events": {
   "入宅": [
    "入宅",
