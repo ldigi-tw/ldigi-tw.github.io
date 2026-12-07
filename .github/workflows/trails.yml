@@ -1,0 +1,30 @@
+name: 山徑通步道與山峰資料（OpenStreetMap）
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 19 1 * *"   # 每月 2 日台灣時間 03:17
+permissions:
+  contents: write
+concurrency:
+  group: trails
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - name: 產生 trails/（步道格子、山峰搜尋、百岳小百岳）並提交
+        run: |
+          python3 tools/trail_build.py
+          git config user.name "trails-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add trails/
+            git diff --cached --quiet && { echo "沒有變動"; exit 0; }
+            git commit -qm "data: 步道與山峰資料更新 $(date -u +%F)"
+            git push -q origin HEAD:main && exit 0
+            echo "推送衝突，第 $i 次重試"; sleep 20
+            git fetch -q origin main && git rebase -q origin/main
+          done
+          exit 1
