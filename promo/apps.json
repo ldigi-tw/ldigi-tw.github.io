@@ -1,0 +1,427 @@
+{
+ "v": 1,
+ "max": 3,
+ "title": {
+  "zh": "更多好用 App",
+  "en": "More apps from us"
+ },
+ "note": "同組互推：每款 App 只顯示自己那一組（排除自己；Android 另外排除已安裝的）；山徑通上架後再加進 outdoor。iOS 用 ios_bundle 判斷自己、ios_id 開 App Store；Android 用 android 套件名。",
+ "groups": [
+  {
+   "id": "outdoor",
+   "name": {
+    "zh": "戶外運動",
+    "en": "Outdoors & fitness"
+   },
+   "apps": [
+    "cityjog",
+    "fitsnap"
+   ]
+  },
+  {
+   "id": "folk",
+   "name": {
+    "zh": "命理民俗",
+    "en": "Fortune & folk"
+   },
+   "apps": [
+    "almanac",
+    "ziwei",
+    "fortune",
+    "hand55",
+    "lottol"
+   ]
+  },
+  {
+   "id": "drive",
+   "name": {
+    "zh": "開車交通",
+    "en": "Driving & transport"
+   },
+   "apps": [
+    "speedcam",
+    "holodash",
+    "railtime",
+    "chachewang",
+    "trashtruck"
+   ]
+  },
+  {
+   "id": "money",
+   "name": {
+    "zh": "理財記帳",
+    "en": "Money"
+   },
+   "apps": [
+    "ledger",
+    "invoice2",
+    "stock6",
+    "landlord"
+   ]
+  },
+  {
+   "id": "detect",
+   "name": {
+    "zh": "偵測好玩",
+    "en": "Detectors & fun"
+   },
+   "apps": [
+    "ghost22",
+    "toss",
+    "magnetic1",
+    "antisurveillance",
+    "removewater"
+   ]
+  },
+  {
+   "id": "game",
+   "name": {
+    "zh": "遊戲",
+    "en": "Games"
+   },
+   "apps": [
+    "game3",
+    "game2",
+    "cube"
+   ]
+  }
+ ],
+ "apps": {
+  "cityjog": {
+   "ios_bundle": "tool.cityjog",
+   "ios_id": "6842328347",
+   "android": "tool.cityjog",
+   "name": {
+    "zh": "城市慢跑",
+    "en": "CityJog"
+   },
+   "desc": {
+    "zh": "GPS 跑步紀錄、語音配速、音樂與分享",
+    "en": "GPS runs with voice pace, music and sharing"
+   },
+   "icon": "figure.run"
+  },
+  "fitsnap": {
+   "ios_bundle": "tool.fitsnap",
+   "ios_id": "6839945399",
+   "android": "tool.fitsnap",
+   "name": {
+    "zh": "FitSnap",
+    "en": "FitSnap"
+   },
+   "desc": {
+    "zh": "拍照算熱量，健身飲食一起記",
+    "en": "Snap a photo to count calories"
+   },
+   "icon": "camera.macro"
+  },
+  "almanac": {
+   "ios_bundle": "tool.goodday",
+   "ios_id": "6842313241",
+   "android": "tool.goodday",
+   "name": {
+    "zh": "好日子農民曆",
+    "en": "GoodDay Almanac"
+   },
+   "desc": {
+    "zh": "今日宜忌、擇吉日、吉時",
+    "en": "Daily dos & don'ts, lucky days and hours"
+   },
+   "icon": "calendar"
+  },
+  "ziwei": {
+   "ios_bundle": "tool.ziwei",
+   "ios_id": "6840265090",
+   "android": "tool.ziwei",
+   "name": {
+    "zh": "紫微斗數排盤",
+    "en": "Zi Wei Dou Shu"
+   },
+   "desc": {
+    "zh": "AI 命盤解析、流年提醒",
+    "en": "AI chart reading and yearly luck"
+   },
+   "icon": "sparkles"
+  },
+  "fortune": {
+   "ios_bundle": "tool.fortune",
+   "ios_id": "6840264712",
+   "android": "tool.fortune",
+   "name": {
+    "zh": "羅盤排盤",
+    "en": "Feng Shui Compass"
+   },
+   "desc": {
+    "zh": "蒼穹玄空大卦，報告可存 PDF",
+    "en": "Feng shui compass with PDF reports"
+   },
+   "icon": "safari"
+  },
+  "hand55": {
+   "ios_bundle": "tool.hand55",
+   "ios_id": "6840265140",
+   "android": "tool.hand55",
+   "name": {
+    "zh": "AI靈視看手相",
+    "en": "AI Palm Reading"
+   },
+   "desc": {
+    "zh": "拍手掌，AI 解析掌紋",
+    "en": "Snap your palm for an AI reading"
+   },
+   "icon": "hand.raised"
+  },
+  "lottol": {
+   "ios_bundle": "tool.lottol",
+   "ios_id": "6840479231",
+   "android": "tool.lottol",
+   "name": {
+    "zh": "發財俠",
+    "en": "Lucky Numbers"
+   },
+   "desc": {
+    "zh": "幸運號碼產生、收藏與開獎提醒",
+    "en": "Lucky numbers, favorites and draw reminders"
+   },
+   "icon": "dollarsign.circle"
+  },
+  "speedcam": {
+   "ios_bundle": "tool.speedcam",
+   "ios_id": "6840264356",
+   "android": "tool.speedcam",
+   "name": {
+    "zh": "測速哨兵",
+    "en": "SpeedCam Alert"
+   },
+   "desc": {
+    "zh": "測速照相語音提醒、HUD 抬頭顯示",
+    "en": "Speed camera alerts with HUD"
+   },
+   "icon": "gauge.with.dots.needle.67percent"
+  },
+  "holodash": {
+   "ios_bundle": "tool.holodash",
+   "ios_id": "6840264691",
+   "android": "tool.holodash",
+   "name": {
+    "zh": "HoloDash 電車儀表板",
+    "en": "HoloDash"
+   },
+   "desc": {
+    "zh": "電動車儀表板、HUD、測速提醒",
+    "en": "EV dashboard, HUD and speed alerts"
+   },
+   "icon": "bolt.car"
+  },
+  "railtime": {
+   "ios_bundle": "tool.railtime",
+   "ios_id": "6840185862",
+   "android": "tool.railtime",
+   "name": {
+    "zh": "鐵道時刻通",
+    "en": "Taiwan Rail Times"
+   },
+   "desc": {
+    "zh": "高鐵台鐵捷運公車航班一次查",
+    "en": "Trains, metro, buses and flights"
+   },
+   "icon": "tram.fill"
+  },
+  "chachewang": {
+   "ios_bundle": "tool.chachewang",
+   "ios_id": "6839525402",
+   "android": "tool.chachewang",
+   "name": {
+    "zh": "查車王",
+    "en": "CarCheck King"
+   },
+   "desc": {
+    "zh": "車牌查車籍、VIN 辨識、二手車行情",
+    "en": "Plate lookup, VIN and used-car prices"
+   },
+   "icon": "car.fill"
+  },
+  "trashtruck": {
+   "ios_bundle": "tool.trashtruck",
+   "ios_id": "6842320622",
+   "android": "tool.trashtruck",
+   "name": {
+    "zh": "垃圾車快到了",
+    "en": "Garbage Truck Taiwan"
+   },
+   "desc": {
+    "zh": "垃圾車即時位置與到站提醒",
+    "en": "Live garbage truck map and alerts"
+   },
+   "icon": "truck.box.fill"
+  },
+  "ledger": {
+   "ios_bundle": "tool.dailyledger",
+   "ios_id": "6842306643",
+   "android": "tool.dailyledger",
+   "name": {
+    "zh": "日日記帳",
+    "en": "Daily Ledger"
+   },
+   "desc": {
+    "zh": "拍發票記帳、預算、每日提醒",
+    "en": "Scan receipts, budgets and reminders"
+   },
+   "icon": "book.closed.fill"
+  },
+  "invoice2": {
+   "ios_bundle": "tool.invoice",
+   "ios_id": "6840479656",
+   "android": "tool.invoice",
+   "name": {
+    "zh": "AI 發票對獎 Pro",
+    "en": "Invoice Lottery Pro"
+   },
+   "desc": {
+    "zh": "掃發票自動對獎、開獎提醒",
+    "en": "Scan receipts and check the lottery"
+   },
+   "icon": "qrcode.viewfinder"
+  },
+  "stock6": {
+   "ios_bundle": "tool.stock6",
+   "ios_id": "6840184376",
+   "android": "tool.stock6",
+   "name": {
+    "zh": "台灣股票利潤計算",
+    "en": "TW Stock Profit"
+   },
+   "desc": {
+    "zh": "手續費證交稅、股利、持股損益",
+    "en": "Fees, tax, dividends and holdings"
+   },
+   "icon": "chart.line.uptrend.xyaxis"
+  },
+  "landlord": {
+   "ios_bundle": "tool.landlord",
+   "ios_id": "6840479252",
+   "android": "tool.landlord",
+   "name": {
+    "zh": "收租大師",
+    "en": "Landlord Master"
+   },
+   "desc": {
+    "zh": "房東收租、收據、提醒房客",
+    "en": "Rent tracking, receipts and reminders"
+   },
+   "icon": "house.fill"
+  },
+  "ghost22": {
+   "ios_bundle": "tool.ghost2",
+   "ios_id": "6840479227",
+   "android": "tool.ghost2",
+   "name": {
+    "zh": "幽靈探測器",
+    "en": "Ghost Detector"
+   },
+   "desc": {
+    "zh": "EMF 靈異雷達、遭遇紀錄",
+    "en": "EMF ghost radar and encounter log"
+   },
+   "icon": "waveform.path.ecg"
+  },
+  "toss": {
+   "ios_bundle": "tool.toss",
+   "ios_id": "6840264294",
+   "android": "tool.toss",
+   "name": {
+    "zh": "UFO／UAP 檔案館",
+    "en": "UFO / UAP Files"
+   },
+   "desc": {
+    "zh": "解密檔案、最新消息、收藏",
+    "en": "Declassified files, news and favorites"
+   },
+   "icon": "sparkle.magnifyingglass"
+  },
+  "magnetic1": {
+   "ios_bundle": "tool.magnetic1",
+   "ios_id": "6840479331",
+   "android": "tool.magnetic1",
+   "name": {
+    "zh": "金屬探測器",
+    "en": "Metal Detector"
+   },
+   "desc": {
+    "zh": "磁場雷達、找牆內鋼筋電線",
+    "en": "Magnetic radar, find studs and wires"
+   },
+   "icon": "dot.radiowaves.left.and.right"
+  },
+  "antisurveillance": {
+   "ios_bundle": "tool.antisurveillance",
+   "ios_id": "6840184160",
+   "android": "tool.anti_surveillance",
+   "name": {
+    "zh": "反偷拍偵測器",
+    "en": "Hidden Camera Detector"
+   },
+   "desc": {
+    "zh": "找針孔、紅外線、可疑訊號",
+    "en": "Find hidden cameras and IR"
+   },
+   "icon": "eye.trianglebadge.exclamationmark"
+  },
+  "removewater": {
+   "ios_bundle": "tool.removewater",
+   "ios_id": "6840479110",
+   "android": "tool.removewater",
+   "name": {
+    "zh": "手機除水神器",
+    "en": "Water Eject"
+   },
+   "desc": {
+    "zh": "喇叭排水、左右聲道測試",
+    "en": "Eject water and test speakers"
+   },
+   "icon": "drop.triangle.fill"
+  },
+  "game3": {
+   "ios_bundle": "game.game3",
+   "ios_id": "6840479431",
+   "android": "game.game3",
+   "name": {
+    "zh": "暗棋破壞神",
+    "en": "Dark Chess"
+   },
+   "desc": {
+    "zh": "單機暗棋，三種難度、每日殘局",
+    "en": "Dark chess with AI levels and daily puzzles"
+   },
+   "icon": "square.grid.3x3.fill"
+  },
+  "game2": {
+   "ios_bundle": "game.game2.cointycoon",
+   "ios_id": "6840479171",
+   "android": "game.game2",
+   "name": {
+    "zh": "金幣大亨",
+    "en": "Coin Tycoon"
+   },
+   "desc": {
+    "zh": "點擊經營放置遊戲、每日簽到",
+    "en": "Idle tycoon with daily bonus"
+   },
+   "icon": "bitcoinsign.circle.fill"
+  },
+  "cube": {
+   "ios_bundle": "game.game4.cube",
+   "ios_id": "6840184792",
+   "android": "game.game4.cube",
+   "name": {
+    "zh": "魔術方塊",
+    "en": "Magic Cube"
+   },
+   "desc": {
+    "zh": "2×2 到 4×4、每日挑戰、排行榜",
+    "en": "2×2–4×4, daily challenge, leaderboards"
+   },
+   "icon": "cube.fill"
+  }
+ }
+}
