@@ -18,7 +18,7 @@ import json, os, sys, datetime, hashlib
 import sxtwl
 
 OUT = "almanac"
-YEARS = range(2025, 2101)   # 2026-12-08 董事長：算到 2100 年
+YEARS = range(1901, 2101)   # 2026-12-08 董事長：算到 2100 年；2026-12-09 董事長：往前補到 1901 年（App 年月選單 1901～2100）
 GAN = "甲乙丙丁戊己庚辛壬癸"
 ZHI = "子丑寅卯辰巳午未申酉戌亥"
 ANIMAL = "鼠牛虎兔龍蛇馬羊猴雞狗豬"
@@ -75,6 +75,8 @@ LFEST_EN = {"春節": "Lunar New Year", "天公生": "Jade Emperor's Birthday", 
             "尾牙": "Weiya (year-end feast)", "送神": "Seeing off the Kitchen God", "除夕": "Lunar New Year's Eve", "初一": "1st of lunar month", "十五": "15th of lunar month"}
 SFEST = {(1, 1): ("元旦", "New Year's Day"), (2, 28): ("和平紀念日", "Peace Memorial Day"), (4, 4): ("兒童節", "Children's Day"), (5, 1): ("勞動節", "Labor Day"),
          (10, 10): ("國慶日", "National Day (Taiwan)"), (12, 25): ("聖誕節", "Christmas")}
+# 國曆節日從哪一年開始才有（補 1901～2024 年時，避免早年出現還沒訂定的節日）
+SFEST_FROM = {(2, 28): 1997, (4, 4): 1931, (5, 1): 1890, (10, 10): 1912}
 
 # ---------------------------------------------------------------------------------
 # 神煞（以節氣月：mi＝0 為正月寅月、1 為二月卯月 … 11 為十二月丑月）
@@ -240,7 +242,7 @@ def day_info(dt, prev_jq_next):
     if not yi: yi = ["祭祀"]
     fest = []
     if not leap and (lm, ld) in LFEST: fest.append(LFEST[(lm, ld)])
-    if (dt.month, dt.day) in SFEST: fest.append(SFEST[(dt.month, dt.day)][0])
+    if (dt.month, dt.day) in SFEST and dt.year >= SFEST_FROM.get((dt.month, dt.day), 0): fest.append(SFEST[(dt.month, dt.day)][0])
     jq = d.getJieQi() if d.hasJieQi() else -1
     if jq == 7: fest.append("清明節")
     # 除夕：隔天是春節

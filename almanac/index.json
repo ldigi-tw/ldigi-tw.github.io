@@ -3,6 +3,750 @@
  "rules": "建除十二神＋黃道黑道＋協紀辨方書常用吉神凶煞（天德月德天赦天恩…受死往亡四廢楊公忌…）＋月破四離四絕；吉時＝黃道時；沖煞依日支；喜神財神福神依日干（tools/almanac_build.py）",
  "years": [
   {
+   "year": 1901,
+   "file": "1901.json",
+   "sha": "a5cb62776af0",
+   "bytes": 157734
+  },
+  {
+   "year": 1902,
+   "file": "1902.json",
+   "sha": "06a30e30d939",
+   "bytes": 157856
+  },
+  {
+   "year": 1903,
+   "file": "1903.json",
+   "sha": "90110cb718b0",
+   "bytes": 157790
+  },
+  {
+   "year": 1904,
+   "file": "1904.json",
+   "sha": "02d2b14115f7",
+   "bytes": 158042
+  },
+  {
+   "year": 1905,
+   "file": "1905.json",
+   "sha": "32081c5dd59d",
+   "bytes": 157798
+  },
+  {
+   "year": 1906,
+   "file": "1906.json",
+   "sha": "c981f7ec6921",
+   "bytes": 157863
+  },
+  {
+   "year": 1907,
+   "file": "1907.json",
+   "sha": "76e53bbe66e6",
+   "bytes": 157480
+  },
+  {
+   "year": 1908,
+   "file": "1908.json",
+   "sha": "b4907e3ee7b1",
+   "bytes": 158247
+  },
+  {
+   "year": 1909,
+   "file": "1909.json",
+   "sha": "65b908c4081a",
+   "bytes": 157654
+  },
+  {
+   "year": 1910,
+   "file": "1910.json",
+   "sha": "02f96674b761",
+   "bytes": 157852
+  },
+  {
+   "year": 1911,
+   "file": "1911.json",
+   "sha": "4b986ad0dc12",
+   "bytes": 157737
+  },
+  {
+   "year": 1912,
+   "file": "1912.json",
+   "sha": "2eb6baa24347",
+   "bytes": 157950
+  },
+  {
+   "year": 1913,
+   "file": "1913.json",
+   "sha": "8d55c99a3317",
+   "bytes": 157979
+  },
+  {
+   "year": 1914,
+   "file": "1914.json",
+   "sha": "92c9a789fcaf",
+   "bytes": 157711
+  },
+  {
+   "year": 1915,
+   "file": "1915.json",
+   "sha": "0513c67f4633",
+   "bytes": 157927
+  },
+  {
+   "year": 1916,
+   "file": "1916.json",
+   "sha": "b63ffafbdd4e",
+   "bytes": 158245
+  },
+  {
+   "year": 1917,
+   "file": "1917.json",
+   "sha": "9fe6f138f148",
+   "bytes": 157954
+  },
+  {
+   "year": 1918,
+   "file": "1918.json",
+   "sha": "c501b5e220fa",
+   "bytes": 157664
+  },
+  {
+   "year": 1919,
+   "file": "1919.json",
+   "sha": "b9b00272fbec",
+   "bytes": 158059
+  },
+  {
+   "year": 1920,
+   "file": "1920.json",
+   "sha": "a8dcbfe82d21",
+   "bytes": 157928
+  },
+  {
+   "year": 1921,
+   "file": "1921.json",
+   "sha": "aedc1d3333d5",
+   "bytes": 157694
+  },
+  {
+   "year": 1922,
+   "file": "1922.json",
+   "sha": "d35f8b207467",
+   "bytes": 157663
+  },
+  {
+   "year": 1923,
+   "file": "1923.json",
+   "sha": "eebb53dd37b5",
+   "bytes": 157455
+  },
+  {
+   "year": 1924,
+   "file": "1924.json",
+   "sha": "566b87886f13",
+   "bytes": 158413
+  },
+  {
+   "year": 1925,
+   "file": "1925.json",
+   "sha": "3e5fb0abfdcd",
+   "bytes": 157668
+  },
+  {
+   "year": 1926,
+   "file": "1926.json",
+   "sha": "1a471f62139a",
+   "bytes": 158065
+  },
+  {
+   "year": 1927,
+   "file": "1927.json",
+   "sha": "4cf7cca18820",
+   "bytes": 157561
+  },
+  {
+   "year": 1928,
+   "file": "1928.json",
+   "sha": "01be2e05e060",
+   "bytes": 158244
+  },
+  {
+   "year": 1929,
+   "file": "1929.json",
+   "sha": "ef44a1649807",
+   "bytes": 157923
+  },
+  {
+   "year": 1930,
+   "file": "1930.json",
+   "sha": "40e1115d2461",
+   "bytes": 157605
+  },
+  {
+   "year": 1931,
+   "file": "1931.json",
+   "sha": "6e3045baf133",
+   "bytes": 157957
+  },
+  {
+   "year": 1932,
+   "file": "1932.json",
+   "sha": "3c7edb9a7362",
+   "bytes": 158319
+  },
+  {
+   "year": 1933,
+   "file": "1933.json",
+   "sha": "2ff48cd09e98",
+   "bytes": 157491
+  },
+  {
+   "year": 1934,
+   "file": "1934.json",
+   "sha": "fbc5e6f6a3af",
+   "bytes": 157563
+  },
+  {
+   "year": 1935,
+   "file": "1935.json",
+   "sha": "91dc48950f32",
+   "bytes": 157684
+  },
+  {
+   "year": 1936,
+   "file": "1936.json",
+   "sha": "d8735e849b29",
+   "bytes": 158319
+  },
+  {
+   "year": 1937,
+   "file": "1937.json",
+   "sha": "04608a1adb93",
+   "bytes": 157684
+  },
+  {
+   "year": 1938,
+   "file": "1938.json",
+   "sha": "96d91545d462",
+   "bytes": 158080
+  },
+  {
+   "year": 1939,
+   "file": "1939.json",
+   "sha": "3955b47ddceb",
+   "bytes": 157788
+  },
+  {
+   "year": 1940,
+   "file": "1940.json",
+   "sha": "f962b7aa4c9d",
+   "bytes": 158156
+  },
+  {
+   "year": 1941,
+   "file": "1941.json",
+   "sha": "c8286d38d075",
+   "bytes": 157656
+  },
+  {
+   "year": 1942,
+   "file": "1942.json",
+   "sha": "46d625908c43",
+   "bytes": 157799
+  },
+  {
+   "year": 1943,
+   "file": "1943.json",
+   "sha": "8406761a6fc8",
+   "bytes": 157411
+  },
+  {
+   "year": 1944,
+   "file": "1944.json",
+   "sha": "e9f5494a9087",
+   "bytes": 157970
+  },
+  {
+   "year": 1945,
+   "file": "1945.json",
+   "sha": "4c1e4ad47ea3",
+   "bytes": 157661
+  },
+  {
+   "year": 1946,
+   "file": "1946.json",
+   "sha": "d2f9369fcf92",
+   "bytes": 157490
+  },
+  {
+   "year": 1947,
+   "file": "1947.json",
+   "sha": "1663c6ec1bb4",
+   "bytes": 158119
+  },
+  {
+   "year": 1948,
+   "file": "1948.json",
+   "sha": "238c37a6e52f",
+   "bytes": 158343
+  },
+  {
+   "year": 1949,
+   "file": "1949.json",
+   "sha": "69fe3e83a4a8",
+   "bytes": 157962
+  },
+  {
+   "year": 1950,
+   "file": "1950.json",
+   "sha": "c7fd260c155d",
+   "bytes": 157759
+  },
+  {
+   "year": 1951,
+   "file": "1951.json",
+   "sha": "8a950cfeaf39",
+   "bytes": 157726
+  },
+  {
+   "year": 1952,
+   "file": "1952.json",
+   "sha": "3062a181b952",
+   "bytes": 158348
+  },
+  {
+   "year": 1953,
+   "file": "1953.json",
+   "sha": "262d248dcbda",
+   "bytes": 157965
+  },
+  {
+   "year": 1954,
+   "file": "1954.json",
+   "sha": "e826dc0c8500",
+   "bytes": 157484
+  },
+  {
+   "year": 1955,
+   "file": "1955.json",
+   "sha": "9ebd48ea9729",
+   "bytes": 157623
+  },
+  {
+   "year": 1956,
+   "file": "1956.json",
+   "sha": "4630fe3f4b37",
+   "bytes": 158252
+  },
+  {
+   "year": 1957,
+   "file": "1957.json",
+   "sha": "7d78cedac4ae",
+   "bytes": 157389
+  },
+  {
+   "year": 1958,
+   "file": "1958.json",
+   "sha": "efc7597a9f7d",
+   "bytes": 158153
+  },
+  {
+   "year": 1959,
+   "file": "1959.json",
+   "sha": "817567b3878e",
+   "bytes": 157777
+  },
+  {
+   "year": 1960,
+   "file": "1960.json",
+   "sha": "2853b26173b7",
+   "bytes": 157944
+  },
+  {
+   "year": 1961,
+   "file": "1961.json",
+   "sha": "3b7858455b3b",
+   "bytes": 157849
+  },
+  {
+   "year": 1962,
+   "file": "1962.json",
+   "sha": "ccd4bd3f4e7f",
+   "bytes": 157807
+  },
+  {
+   "year": 1963,
+   "file": "1963.json",
+   "sha": "23a0a5a8844c",
+   "bytes": 158165
+  },
+  {
+   "year": 1964,
+   "file": "1964.json",
+   "sha": "94621d11f836",
+   "bytes": 158152
+  },
+  {
+   "year": 1965,
+   "file": "1965.json",
+   "sha": "e4cdbdd0c21d",
+   "bytes": 157512
+  },
+  {
+   "year": 1966,
+   "file": "1966.json",
+   "sha": "7b1bca37a76d",
+   "bytes": 157679
+  },
+  {
+   "year": 1967,
+   "file": "1967.json",
+   "sha": "95a602917ffd",
+   "bytes": 157343
+  },
+  {
+   "year": 1968,
+   "file": "1968.json",
+   "sha": "52267d48ae41",
+   "bytes": 157924
+  },
+  {
+   "year": 1969,
+   "file": "1969.json",
+   "sha": "8446de321b3f",
+   "bytes": 157847
+  },
+  {
+   "year": 1970,
+   "file": "1970.json",
+   "sha": "50c20b9e9549",
+   "bytes": 157435
+  },
+  {
+   "year": 1971,
+   "file": "1971.json",
+   "sha": "83f51fcaa85f",
+   "bytes": 157697
+  },
+  {
+   "year": 1972,
+   "file": "1972.json",
+   "sha": "48f11734cdc2",
+   "bytes": 158393
+  },
+  {
+   "year": 1973,
+   "file": "1973.json",
+   "sha": "60b15e35b3a5",
+   "bytes": 157593
+  },
+  {
+   "year": 1974,
+   "file": "1974.json",
+   "sha": "2a6171d12867",
+   "bytes": 158357
+  },
+  {
+   "year": 1975,
+   "file": "1975.json",
+   "sha": "e8ed6274c161",
+   "bytes": 157556
+  },
+  {
+   "year": 1976,
+   "file": "1976.json",
+   "sha": "24dd37516370",
+   "bytes": 158191
+  },
+  {
+   "year": 1977,
+   "file": "1977.json",
+   "sha": "ab59de956cb1",
+   "bytes": 157552
+  },
+  {
+   "year": 1978,
+   "file": "1978.json",
+   "sha": "85d1b7f0affe",
+   "bytes": 157521
+  },
+  {
+   "year": 1979,
+   "file": "1979.json",
+   "sha": "14b99b60ef08",
+   "bytes": 157836
+  },
+  {
+   "year": 1980,
+   "file": "1980.json",
+   "sha": "01868baa8a5e",
+   "bytes": 157936
+  },
+  {
+   "year": 1981,
+   "file": "1981.json",
+   "sha": "01a805559696",
+   "bytes": 157921
+  },
+  {
+   "year": 1982,
+   "file": "1982.json",
+   "sha": "819aa7ef92a4",
+   "bytes": 158099
+  },
+  {
+   "year": 1983,
+   "file": "1983.json",
+   "sha": "c02d326099f2",
+   "bytes": 157731
+  },
+  {
+   "year": 1984,
+   "file": "1984.json",
+   "sha": "e79e8f6c41b0",
+   "bytes": 158430
+  },
+  {
+   "year": 1985,
+   "file": "1985.json",
+   "sha": "6e5d3412dd66",
+   "bytes": 157938
+  },
+  {
+   "year": 1986,
+   "file": "1986.json",
+   "sha": "a08c4ce44131",
+   "bytes": 157772
+  },
+  {
+   "year": 1987,
+   "file": "1987.json",
+   "sha": "3598b779de35",
+   "bytes": 157943
+  },
+  {
+   "year": 1988,
+   "file": "1988.json",
+   "sha": "2d3ad416d2d2",
+   "bytes": 158294
+  },
+  {
+   "year": 1989,
+   "file": "1989.json",
+   "sha": "6917986aff5d",
+   "bytes": 157577
+  },
+  {
+   "year": 1990,
+   "file": "1990.json",
+   "sha": "74de64fa0682",
+   "bytes": 157565
+  },
+  {
+   "year": 1991,
+   "file": "1991.json",
+   "sha": "dc72a5aeac37",
+   "bytes": 157169
+  },
+  {
+   "year": 1992,
+   "file": "1992.json",
+   "sha": "6872783aa62b",
+   "bytes": 158106
+  },
+  {
+   "year": 1993,
+   "file": "1993.json",
+   "sha": "9fa3c4c93ca5",
+   "bytes": 157945
+  },
+  {
+   "year": 1994,
+   "file": "1994.json",
+   "sha": "eb1d3c136925",
+   "bytes": 157521
+  },
+  {
+   "year": 1995,
+   "file": "1995.json",
+   "sha": "b3d52337ce8a",
+   "bytes": 158420
+  },
+  {
+   "year": 1996,
+   "file": "1996.json",
+   "sha": "2039d527de65",
+   "bytes": 158034
+  },
+  {
+   "year": 1997,
+   "file": "1997.json",
+   "sha": "83c6fe630eed",
+   "bytes": 157969
+  },
+  {
+   "year": 1998,
+   "file": "1998.json",
+   "sha": "81e7662a0cf2",
+   "bytes": 157665
+  },
+  {
+   "year": 1999,
+   "file": "1999.json",
+   "sha": "18a2b3fa58b4",
+   "bytes": 157992
+  },
+  {
+   "year": 2000,
+   "file": "2000.json",
+   "sha": "782995c32514",
+   "bytes": 157999
+  },
+  {
+   "year": 2001,
+   "file": "2001.json",
+   "sha": "539ebfdceb87",
+   "bytes": 157933
+  },
+  {
+   "year": 2002,
+   "file": "2002.json",
+   "sha": "cfed48273438",
+   "bytes": 157492
+  },
+  {
+   "year": 2003,
+   "file": "2003.json",
+   "sha": "807c94d3442a",
+   "bytes": 157906
+  },
+  {
+   "year": 2004,
+   "file": "2004.json",
+   "sha": "07e97098cdf3",
+   "bytes": 158569
+  },
+  {
+   "year": 2005,
+   "file": "2005.json",
+   "sha": "c7e92ab880b7",
+   "bytes": 157762
+  },
+  {
+   "year": 2006,
+   "file": "2006.json",
+   "sha": "dab60f7dd3ee",
+   "bytes": 157974
+  },
+  {
+   "year": 2007,
+   "file": "2007.json",
+   "sha": "997571ee192a",
+   "bytes": 157604
+  },
+  {
+   "year": 2008,
+   "file": "2008.json",
+   "sha": "80e337b88f5e",
+   "bytes": 158270
+  },
+  {
+   "year": 2009,
+   "file": "2009.json",
+   "sha": "8840e57896b2",
+   "bytes": 158064
+  },
+  {
+   "year": 2010,
+   "file": "2010.json",
+   "sha": "b285fca38d4f",
+   "bytes": 157572
+  },
+  {
+   "year": 2011,
+   "file": "2011.json",
+   "sha": "b891de89ef08",
+   "bytes": 157980
+  },
+  {
+   "year": 2012,
+   "file": "2012.json",
+   "sha": "a77ed2f12977",
+   "bytes": 158203
+  },
+  {
+   "year": 2013,
+   "file": "2013.json",
+   "sha": "b1322305cc36",
+   "bytes": 157783
+  },
+  {
+   "year": 2014,
+   "file": "2014.json",
+   "sha": "28c6d1db7744",
+   "bytes": 157609
+  },
+  {
+   "year": 2015,
+   "file": "2015.json",
+   "sha": "32682fdd9d76",
+   "bytes": 157605
+  },
+  {
+   "year": 2016,
+   "file": "2016.json",
+   "sha": "2c8217b9fd51",
+   "bytes": 158541
+  },
+  {
+   "year": 2017,
+   "file": "2017.json",
+   "sha": "9bda8c94494c",
+   "bytes": 157745
+  },
+  {
+   "year": 2018,
+   "file": "2018.json",
+   "sha": "bb103ad932b0",
+   "bytes": 158026
+  },
+  {
+   "year": 2019,
+   "file": "2019.json",
+   "sha": "0ff80c9d3f6b",
+   "bytes": 157998
+  },
+  {
+   "year": 2020,
+   "file": "2020.json",
+   "sha": "46ac463f87c6",
+   "bytes": 158352
+  },
+  {
+   "year": 2021,
+   "file": "2021.json",
+   "sha": "283ca297950d",
+   "bytes": 157470
+  },
+  {
+   "year": 2022,
+   "file": "2022.json",
+   "sha": "18ba7dee3e9f",
+   "bytes": 157895
+  },
+  {
+   "year": 2023,
+   "file": "2023.json",
+   "sha": "b194fea022fb",
+   "bytes": 157408
+  },
+  {
+   "year": 2024,
+   "file": "2024.json",
+   "sha": "64058cd5b552",
+   "bytes": 158049
+  },
+  {
    "year": 2025,
    "file": "2025.json",
    "sha": "9f0bc3786717",
