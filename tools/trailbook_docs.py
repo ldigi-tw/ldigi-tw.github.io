@@ -190,13 +190,15 @@ CH = [
      [], [("天氣請看中央氣象署山區預報，管制請看林業及自然保育署、國家公園公告。", "Use the official CWA mountain forecast and park/forestry notices.")]),
 
     ("guardian", "👨‍👩‍👧", "留守人通報", "Emergency contacts (trip plan)", "guardian", "留守人：預計下山時間、同行人數、裝備、聯絡人", "Trip plan: expected return, party size, gear and contacts",
-     [("<b>留守人通報是 Pro 功能</b>（月訂、年訂前 7 天免費），最多可設 3 位留守人。在 <b>設定 → 留守人通報</b> 填預計下山時間、同行人數、裝備，從通訊錄選留守人（家人、山友），按「建立行程並傳給留守人」。留守人<b>不用安裝 App、不用註冊</b>。",
-       "<b>Emergency contacts are a Pro feature</b> (7-day free trial), with up to 3 contacts. In <b>Settings → Emergency contacts</b> enter your expected return time, party size and gear, pick contacts (family, friends) and tap ‘Create trip & notify’. Contacts <b>don’t need the app or an account</b>."),
+     [("留守人最多 3 位。<b>填 Email 免費就能用</b>；填手機號碼（逾時簡訊通知、用簡訊傳行程）是 Pro 功能。在 <b>設定 → 留守人通報</b> 填預計下山時間、同行人數、裝備，從通訊錄選留守人或自己輸入。留守人<b>不用安裝 App、不用註冊</b>。",
+       "Up to 3 contacts. <b>Email contacts are free</b>; mobile numbers (overdue SMS alerts and sending by text) need Pro. In <b>Settings → Emergency contacts</b> enter your expected return time, party size and gear, then pick contacts or type them in. Contacts <b>don’t need the app or an account</b>."),
+      ("<b>行程內容自己決定</b>：可以「帶入路線資料」（選一條路線，自動附上名稱、距離、爬升、最高點、預估時間、每天行程與過夜點、起點座標），也可以在「補充說明」自己寫（車停哪、撤退路線、同行者電話…），兩個可以都要或只要一個，下面有預覽。然後選怎麼傳：<b>用 Email 寄出</b>（收件人和內容都先填好，按送出即可）、<b>用簡訊傳送</b>（Pro）、或<b>用其他 App 分享</b>（LINE、Messenger…），可以傳不只一種。",
+       "<b>You choose the details</b>: include route details (name, distance, ascent, high point, estimated time, daily plan with overnight stops, start coordinates), add your own notes (parking, bail-out route, partner’s phone…), or both — with a preview. Then pick how to send: <b>email</b> (recipients and text prefilled), <b>text message</b> (Pro) or <b>another app</b> (LINE, Messenger…). You can use more than one."),
       ("記錄中會定時回傳位置。下山後按「結束並儲存」會通知留守人「平安下山」；如果晚了，記錄頁可以一鍵「延後 1 小時」。逾時沒按平安下山，系統會通知每一位留守人，並附上最後位置頁面。",
        "While recording your position is sent periodically. Ending the trip tells contacts you’re safely down; running late? tap ‘+1 hour’. If you’re overdue, every contact is notified with a link to your last position."),
       ("如果通報服務暫時無法使用，App 會改用「把行程文字傳給留守人」的備案方式，畫面上會標示「無自動逾時通知」。",
        "If the service is unavailable, the app falls back to sending the plan as a message and shows ‘no automatic overdue alert’.")],
-     [], [("留守人最多 3 位；免費版沒有留守人通報，求救頁與其他安全功能照常可用。", "Up to 3 contacts. The free plan has no emergency-contact alerts; SOS and other safety features still work.")]),
+     [], [("手機沒有設定「郵件」App 時，會改用你的預設郵件 App 或分享選單。", "If Apple Mail isn’t set up, your default mail app or the share sheet is used instead.")]),
 
     ("sos", "🆘", "求救頁", "SOS screen", "sos", "求救頁：大字座標、一鍵 119／112／110、預填位置簡訊", "Big coordinates, one-tap 119/112/110 and a prefilled location SMS",
      [("地圖右側紅色 <b>SOS</b> 打開求救頁：大字顯示你的座標（WGS84、TWD97、度分秒）、海拔與誤差，一鍵撥打 <b>119 消防救護、112 行動緊急、110 警察</b>，或傳送已預填座標、路線、人數的位置簡訊。不需要網路。",
@@ -247,22 +249,22 @@ CH = [
     ("scenarios", "🧗", "情境教學", "Scenarios", "route", "照著匯入的路線走：距離、爬升、最高點出發前先掌握", "Following an imported route",
      [("<b>單日郊山（例：七星山）</b>：下載離線地圖 → 不選路線直接「開始記錄」→ 回到登山口「結束並儲存」。想沿原路下山就按「循跡返回」。",
        "<b>Day hike</b>: download maps → start without a route → End & save at the trailhead. Use Backtrack to return the same way."),
-      ("<b>百岳單攻（例：合歡北峰）</b>：匯入或規劃路線 → 出發前檢查看「最晚折返時間」→ 設留守人與預計下山時間（Pro）→ 記錄中偏離會提醒，到山頂自動登頂、拍登頂照。",
-       "<b>Single-day summit</b>: import or plan a route → check the latest turnaround time → set contacts (Pro) → you’ll be warned off-route, the summit is logged automatically and you can snap a summit photo."),
+      ("<b>百岳單攻（例：合歡北峰）</b>：匯入或規劃路線 → 出發前檢查看「最晚折返時間」→ 設留守人與預計下山時間 → 記錄中偏離會提醒，到山頂自動登頂、拍登頂照。",
+       "<b>Single-day summit</b>: import or plan a route → check the latest turnaround time → set contacts → you’ll be warned off-route, the summit is logged automatically and you can snap a summit photo."),
       ("<b>多天縱走（例：南湖大山三天兩夜）</b>：用路線規劃在每個山屋設「這裡過夜」，看每天距離 → 沿線下載兩種離線地圖 → 開省電記錄 → 每晚到山屋按「暫停」、隔天「繼續」，同一趟會完整記在一起；預計下山時間有變就「延後 1 小時」。",
        "<b>Multi-day traverse</b>: plan with overnight stops to see daily distance → download two map types along the route → enable power saving → Pause at night and Resume next morning so it stays one trip; push your return time with ‘+1 hour’ if needed."),
       ("<b>原路折返（例：南湖圈谷來回）</b>：規劃時按「原路返回」，App 會知道你在去程還是回程，不會把回程誤判成偏離。",
        "<b>Out and back</b>: tap ‘Out & back’ when planning; the app knows whether you’re on the way up or down."),
       ("<b>覺得走錯了</b>：先停下來 → 看偏離提示的方向與距離 → 按「循跡返回」沿原路回到最後確定的位置 → 不要硬切陡坡或溪谷 → 天色將暗、體力不足就打開求救頁，把座標傳給留守人或撥 112。",
        "<b>Think you’re lost?</b> Stop → read the direction and distance in the off-route banner → Backtrack to your last known point → don’t cut down steep slopes or gullies → if it’s getting dark or you’re exhausted, open SOS and send your position or call 112."),
-      ("<b>帶家人、新手</b>：把家人設成留守人（Pro），對方不用裝 App；下山後一鍵「平安下山」，家人就放心。",
-       "<b>Hiking with family or beginners</b>: add family as contacts (Pro) — no app needed — and tap ‘safely down’ when you’re back.")],
+      ("<b>帶家人、新手</b>：把家人設成留守人（填 Email 免費），對方不用裝 App；下山後一鍵「平安下山」，家人就放心。",
+       "<b>Hiking with family or beginners</b>: add family as contacts (email is free) — no app needed — and tap ‘safely down’ when you’re back.")],
      [], []),
     ("pro", "⭐", "免費與 Pro", "Free vs Pro", None, "", "",
-     [("<b>核心安全功能永遠免費</b>：登山記錄、離線地圖、循跡返回、偏離提醒、出發前檢查、求救頁、匯入 GPX 路線、搜尋、點地圖量距離（山區可貼齊步道）、百岳收集、登頂照片、排行榜。",
-       "<b>Core safety features are always free</b>: recording, offline maps, backtrack, off-route alerts, pre-trip check, SOS, GPX import, search, tap-to-measure with snap to trail, peak collection, summit photos and leaderboards."),
-      ("<b>Pro</b>：無廣告、路線規劃（自己畫路線、貼齊步道、多天行程）、留守人通報（最多 3 位）、航點照片顯示在地圖上、全部行程統計與年度報告、高度剖面。月訂、年訂前 7 天免費，試用結束前一天會提醒；也有終身買斷。價格以 App Store 顯示為準，在設定頁可以「恢復購買」。",
-       "<b>Pro</b>: no ads, route planning (draw routes, snap to trails, multi-day), emergency contacts (up to 3), waypoint photos on the map, full stats and yearly report, elevation profile. Monthly and yearly plans include a 7-day free trial (you’re reminded the day before it ends); lifetime is also available. Prices are shown in the App Store; use Restore Purchases in Settings.")],
+     [("<b>核心安全功能永遠免費</b>：登山記錄、離線地圖、循跡返回、偏離提醒、出發前檢查、求救頁、留守人通報（Email，最多 3 位）、匯入 GPX 路線、搜尋、點地圖量距離（山區可貼齊步道）、百岳收集、登頂照片、排行榜。",
+       "<b>Core safety features are always free</b>: recording, offline maps, backtrack, off-route alerts, pre-trip check, SOS, emergency contacts by email (up to 3), GPX import, search, tap-to-measure with snap to trail, peak collection, summit photos and leaderboards."),
+      ("<b>Pro</b>：無廣告、路線規劃（自己畫路線、貼齊步道、多天行程）、留守人手機簡訊（逾時簡訊通知、用簡訊傳行程）、航點照片顯示在地圖上、全部行程統計與年度報告、高度剖面。月訂、年訂前 7 天免費，試用結束前一天會提醒；也有終身買斷。價格以 App Store 顯示為準，在設定頁可以「恢復購買」。",
+       "<b>Pro</b>: no ads, route planning (draw routes, snap to trails, multi-day), SMS for emergency contacts (overdue texts, send by text), waypoint photos on the map, full stats and yearly report, elevation profile. Monthly and yearly plans include a 7-day free trial (you’re reminded the day before it ends); lifetime is also available. Prices are shown in the App Store; use Restore Purchases in Settings.")],
      [], []),
 
     ("faq", "❓", "常見問題與安全提醒", "FAQ & safety notes", None, "", "",
@@ -359,8 +361,8 @@ def manual(L):
             body += '<ol class="steps">' + "".join(f"<li>{t(L, a, b)}</li>" for a, b in steps) + "</ol>"
         body += "".join(f'<div class="tip">{t(L, a, b)}</div>' for a, b in tips)
         if cid == "pro":
-            body += (f'<div class="pro"><div><b>{t(L, "免費", "Free")}</b><br>{t(L, "記錄・離線地圖・循跡返回・偏離提醒・安全檢查・求救・匯入 GPX・搜尋・量距離貼齊步道・百岳收集・登頂照片・排行榜", "Recording · offline maps · backtrack · off-route alerts · safety check · SOS · GPX import · search · along-trail distance · peak collection · summit photos · leaderboards")}</div>'
-                     f'<div class="p"><b>Pro ⭐</b><br>{t(L, "無廣告・路線規劃・留守人通報（3 位）・航點照片上地圖・全部統計與年度報告・高度剖面", "No ads · route planning · emergency contacts (3) · waypoint photos on map · full stats & yearly report · elevation profile")}</div></div>')
+            body += (f'<div class="pro"><div><b>{t(L, "免費", "Free")}</b><br>{t(L, "記錄・離線地圖・循跡返回・偏離提醒・安全檢查・求救・留守人 Email 通報（3 位）・匯入 GPX・搜尋・量距離貼齊步道・百岳收集・登頂照片・排行榜", "Recording · offline maps · backtrack · off-route alerts · safety check · SOS · email contacts (3) · GPX import · search · along-trail distance · peak collection · summit photos · leaderboards")}</div>'
+                     f'<div class="p"><b>Pro ⭐</b><br>{t(L, "無廣告・路線規劃・留守人手機簡訊・航點照片上地圖・全部統計與年度報告・高度剖面", "No ads · route planning · SMS for contacts · waypoint photos on map · full stats & yearly report · elevation profile")}</div></div>')
         fig = figure(L, img, t(L, cz, ce)) if img else ""
         secs.append(f'<section class="ch" id="{cid}"><h2><span class="n">{i}</span>{ico} {t(L, tz, te)}</h2>'
                     f'<div class="grid{"" if img else " noimg"}"><div>{body}</div>{fig}</div></section>')
@@ -418,7 +420,7 @@ def slides(L):
             "search": [("離線搜尋近兩萬個地點", "~20,000 places offline"), ("山峰、三角點、山屋、登山口、水源", "Peaks, survey points, huts, trailheads, water"),
                        ("百岳、小百岳特別標示", "Top 100 and Little 100 highlighted"), ("輸入 WGS84／TWD97 座標", "WGS84 or TWD97 coordinates"), ("一鍵加入路線規劃", "Add to a route in one tap")],
             "safety": [("8 項出發前檢查", "8 pre-trip checks"), ("離線地圖、管制、天氣、折返時間", "Maps, closures, weather, turnaround"), ("電量、留守人、求救頁、裝備與同行", "Battery, contacts, SOS, gear and group"), ("沒做完也能出發，標黃色提醒", "Unfinished items are flagged, not blocking")],
-            "guardian": [("Pro 功能，最多 3 位留守人", "Pro feature, up to 3 contacts"), ("預計下山時間、人數、裝備", "Expected return, party size, gear"), ("留守人不用裝 App、不用註冊", "Contacts need no app or account"),
+            "guardian": [("最多 3 位：Email 免費，手機簡訊為 Pro", "Up to 3: email free, SMS with Pro"), ("行程內容可帶路線資料＋自己補充", "Send route details plus your own notes"), ("預計下山時間、人數、裝備", "Expected return, party size, gear"), ("留守人不用裝 App、不用註冊", "Contacts need no app or account"),
                          ("定時回傳位置，一鍵延後 1 小時", "Periodic position, +1 hour in one tap"), ("逾時自動通知每一位留守人", "Overdue alert to every contact"), ("平安下山一鍵通知", "‘Safely down’ in one tap")],
             "sos": [("大字座標：WGS84、TWD97、度分秒", "Large coordinates: WGS84, TWD97, DMS"), ("一鍵 119／112／110", "One tap 119 / 112 / 110"), ("預填位置簡訊（座標、路線、人數）", "Prefilled SMS with position, route, party"), ("不需網路，附沒訊號時的做法", "Works offline, with no-signal tips")],
             "peaks": [("百岳 100、小百岳 100 兩本收集冊", "Top 100 and Little 100 books"), ("走到山頂 60 公尺內自動登頂＋語音恭喜", "Auto-tick within 60 m + voice cheer"),
@@ -447,16 +449,16 @@ def slides(L):
         ("覺得走錯：停下 → 看提示方向 → 循跡返回 → 必要時開求救頁", "Lost? Stop → read the banner → backtrack → SOS if needed")]))
     add("plans", t(L, "免費與 Pro", "Free vs Pro"),
         f"<div class='cmp'><div><h3>{t(L, '免費', 'Free')}</h3>" + li([
-            ("登山記錄、循跡返回、偏離提醒", "Recording, backtrack, off-route alerts"), ("離線地圖（免費下載）", "Offline maps (free)"), ("出發前檢查、求救頁", "Safety check, SOS"),
+            ("登山記錄、循跡返回、偏離提醒", "Recording, backtrack, off-route alerts"), ("離線地圖（免費下載）", "Offline maps (free)"), ("出發前檢查、求救頁、留守人 Email 通報（3 位）", "Safety check, SOS, email contacts (3)"),
             ("匯入 GPX、搜尋、量距離貼齊步道", "GPX import, search, along-trail distance"), ("百岳收集、登頂照片、排行榜", "Peak collection, summit photos, leaderboards")]) +
         f"</div><div class='p'><h3>Pro ⭐</h3>" + li([
-            ("無廣告", "No ads"), ("路線規劃（自己畫路線）", "Route planning"), ("留守人通報（最多 3 位）", "Emergency contacts (up to 3)"), ("航點照片顯示在地圖上", "Waypoint photos on map"), ("全部統計與年度報告、高度剖面", "Full stats, yearly report, elevation profile"),
+            ("無廣告", "No ads"), ("路線規劃（自己畫路線）", "Route planning"), ("留守人手機簡訊", "SMS for contacts"), ("航點照片顯示在地圖上", "Waypoint photos on map"), ("全部統計與年度報告、高度剖面", "Full stats, yearly report, elevation profile"),
             ("月訂／年訂前 7 天免費，也有終身買斷", "7-day free trial on monthly/yearly; lifetime option")]) + "</div></div>")
     add("text", t(L, "第一次使用：5 步驟", "Getting started in 5 steps"), "<ol class='big'>" + "".join(f"<li>{t(L, a, b)}</li>" for a, b in [
         ("允許定位（使用 App 期間＋精確位置）", "Allow Location (While Using + Precise)"),
         ("在 Wi-Fi 下載要去的山區離線地圖", "Download offline maps on Wi-Fi"),
         ("匯入 GPX 或規劃路線（規劃是 Pro；可略過）", "Import a GPX or plan a route (planning is Pro; optional)"),
-        ("設定留守人與預計下山時間（Pro）", "Set emergency contacts and return time (Pro)"),
+        ("設定留守人與預計下山時間", "Set emergency contacts and return time"),
         ("登山口按「開始記錄」，下山按「結束並儲存」", "Start at the trailhead; End & save when down")]) + "</ol>")
     add("cover", t(L, "安全上山，平安回家", "Hike safe, come home"),
         f'<p class="sub">{t(L, "完整說明書", "Full guide")}：<a href="{t(L, "manual.html", "manual-en.html")}">{t(L, "山徑通 使用說明書", "Trailbook User Guide")}</a></p><p class="small">{t(L, *LIC)}</p><p class="small">© 自由數位科技 Liberty Digital Technology</p>')
