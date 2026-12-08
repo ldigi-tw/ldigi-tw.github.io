@@ -67,13 +67,24 @@ def build_trails():
     """回傳 (tiles, failed)；某區塊一直失敗就記下來，那區沿用上次的格子檔，不讓整次建置失敗"""
     tiles = {}   # key -> {"n": {id: (lat, lon)}, "w": {way_id: [name, hw, ids]}}
     failed = []
-    for (s, w, n, e) in chunks():
+    queue = list(chunks())
+    retried = set()
+    while queue:
+        s, w, n, e = queue.pop(0)
         q = f'[out:json][timeout:240];way["highway"~"^({HW})$"]({s},{w},{n},{e});out geom;'
         try:
             d = overpass(q)
         except OverpassFail as ex:
-            print(f"chunk {s},{w}: 失敗，沿用舊資料（{ex}）", flush=True)
-            failed.append((s, w, n, e))
+            if (s, w) not in retried and n - s > 0.2:
+                # 大區塊逾時：切成 4 小塊放到最後再試一次（伺服器那時通常比較不忙）
+                ms, mw = round((s + n) / 2, 4), round((w + e) / 2, 4)
+                subs = [(s, w, ms, mw), (s, mw, ms, e), (ms, w, n, mw), (ms, mw, n, e)]
+                retried.update((a[0], a[1]) for a in subs)
+                queue += subs
+                print(f"chunk {s},{w}: 失敗，切小塊稍後重試（{ex}）", flush=True)
+            else:
+                print(f"chunk {s},{w}: 失敗，沿用舊資料（{ex}）", flush=True)
+                failed.append((s, w, n, e))
             continue
         ways = [x for x in d.get("elements", []) if x.get("type") == "way" and x.get("geometry")]
         print(f"chunk {s},{w}: {len(ways)} ways", flush=True)
@@ -245,22 +256,45 @@ def fetch_xiaobaiyue(prev):
             if line.startswith("|-") or line.startswith("|}"):
                 if cur: rows.append(cur)
                 cur = []
-            elif line.startswith("|") and not line.startswith("|+"):
-                cur += [c.strip() for c in line[1:].split("||")]
+            elif (line.startswith("|") or line.startswith("!")) and not line.startswith("|+") and not line.startswith("{|"):
+                for c in re.split(r"\|\||!!", line[1:]):
+                    head = c.split("|")[0]
+                    if "|" in c and "[[" not in head and "=" in head:   # 去掉儲存格屬性 style=...|內容
+                        c = c.split("|", 1)[1]
+                    cur.append(c.strip())
+        if cur: rows.append(cur)
         out = {}
+
+        def clean(c):
+            c = re.sub(r"\{\{[^{}]*\}\}", "", c)
+            c = re.sub(r"<ref[^>]*/>|<ref.*?</ref>", "", c)
+            return re.sub(r"<.*?>|'{2,}", "", c).strip()
         for r in rows:
-            if len(r) < 3 or not re.fullmatch(r"\d{1,3}", re.sub(r"<.*?>", "", r[0]).strip()):
+            cells = [clean(c) for c in r]
+            no = next((int(c) for c in cells[:2] if re.fullmatch(r"\d{1,3}", c)), None)
+            if not no or not (1 <= no <= 100):
                 continue
-            no = int(re.sub(r"<.*?>", "", r[0]).strip())
-            name = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", r[1])
-            name = re.sub(r"<.*?>|（.*?）|\(.*?\)|'''", "", name).strip()
-            h = None
-            for c in r[2:]:
-                m = re.fullmatch(r"[\d,]{2,6}", re.sub(r"<.*?>", "", c).strip())
+            name = None
+            for c in r:
+                m = re.search(r"\[\[(?!File:|Image:|檔案:|文件:)([^|\]]+)(?:\|([^\]]+))?\]\]", c)
                 if m:
-                    h = int(m.group(0).replace(",", "")); break
-            if 1 <= no <= 100 and name and h:
-                out[no] = [name, h]
+                    name = (m.group(2) or m.group(1)).strip(); break
+            if not name:
+                name = next((c for c in cells if re.search(r"[山峰嶺岳崙尖]$", c)), None)
+            if not name:
+                continue
+            name = re.sub(r"（.*?）|\(.*?\)", "", name).strip()
+            h = None
+            for c in cells:
+                m = re.fullmatch(r"([\d,]{2,6})(?:\.\d+)?\s*(?:m|公尺|米)?", c)
+                if m:
+                    v = int(m.group(1).replace(",", ""))
+                    if 20 <= v <= 3999 and v != no:
+                        h = v; break
+            if name and h:
+                out.setdefault(no, [name, h])
+        if len(out) < 95:
+            print(f"  小百岳解析 {title}：只有 {len(out)} 座；前幾列：{rows[:3]}"[:1500])
         if len(out) >= 95:
             print(f"  小百岳：{len(out)} 座（{title}）")
             return [out[i] for i in sorted(out)]
