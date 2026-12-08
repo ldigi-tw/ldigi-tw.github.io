@@ -1,0 +1,112 @@
+{
+ "v": 1,
+ "status": "success",
+ "updated": "2026-12-08T16:17:58Z",
+ "source": "https://invoice.etax.nat.gov.tw/invoice.xml",
+ "source_name": "財政部電子發票整合服務平台",
+ "note": "結果僅供參考，以財政部公告為準。",
+ "data": [
+  {
+   "id": "11509",
+   "period": "115年09-10月",
+   "period_en": "Sep–Oct 2026",
+   "year": 2026,
+   "months": [
+    9,
+    10
+   ],
+   "draw_date": "2026-11-25",
+   "redeem_from": "2026-12-06",
+   "redeem_to": "2027-03-05",
+   "super_prize": "97606522",
+   "special_prize": "76160702",
+   "first_prize": "02096005,28745017,76740352",
+   "add_six_prize": ""
+  },
+  {
+   "id": "11507",
+   "period": "115年07-08月",
+   "period_en": "Jul–Aug 2026",
+   "year": 2026,
+   "months": [
+    7,
+    8
+   ],
+   "draw_date": "2026-09-25",
+   "redeem_from": "2026-10-06",
+   "redeem_to": "2027-01-05",
+   "super_prize": "89996565",
+   "special_prize": "91098182",
+   "first_prize": "54348835,44991397,06595111",
+   "add_six_prize": ""
+  },
+  {
+   "id": "11505",
+   "period": "115年05-06月",
+   "period_en": "May–Jun 2026",
+   "year": 2026,
+   "months": [
+    5,
+    6
+   ],
+   "draw_date": "2026-07-25",
+   "redeem_from": "2026-08-06",
+   "redeem_to": "2026-11-05",
+   "super_prize": "38548029",
+   "special_prize": "10138845",
+   "first_prize": "24121106,28589937,83663333",
+   "add_six_prize": ""
+  },
+  {
+   "id": "11503",
+   "period": "115年03-04月",
+   "period_en": "Mar–Apr 2026",
+   "year": 2026,
+   "months": [
+    3,
+    4
+   ],
+   "draw_date": "2026-05-25",
+   "redeem_from": "2026-06-06",
+   "redeem_to": "2026-09-05",
+   "super_prize": "19531471",
+   "special_prize": "85941329",
+   "first_prize": "07225810,20231230,83518781",
+   "add_six_prize": ""
+  },
+  {
+   "id": "11501",
+   "period": "115年01-02月",
+   "period_en": "Jan–Feb 2026",
+   "year": 2026,
+   "months": [
+    1,
+    2
+   ],
+   "draw_date": "2026-03-25",
+   "redeem_from": "2026-04-06",
+   "redeem_to": "2026-07-05",
+   "super_prize": "87510041",
+   "special_prize": "32220522",
+   "first_prize": "21677046,44662410,31262513",
+   "add_six_prize": ""
+  },
+  {
+   "id": "11411",
+   "period": "114年11-12月",
+   "period_en": "Nov–Dec 2025",
+   "year": 2025,
+   "months": [
+    11,
+    12
+   ],
+   "draw_date": "2026-01-25",
+   "redeem_from": "2026-02-06",
+   "redeem_to": "2026-05-05",
+   "super_prize": "97023797",
+   "special_prize": "00507588",
+   "first_prize": "92377231,05232592,78125249",
+   "add_six_prize": ""
+  }
+ ]
+}
