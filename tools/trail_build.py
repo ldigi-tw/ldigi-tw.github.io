@@ -286,7 +286,7 @@ def fetch_xiaobaiyue(prev):
                 continue
             name = re.sub(r"（.*?）|\(.*?\)", "", name).strip()
             h = None
-            for c in cells:
+            for c in [clean(re.split(r"<br\s*/?>", x)[0]) for x in r]:   # 「478<br>476」取第一個（i運動公告高度）
                 m = re.fullmatch(r"([\d,]{2,6})(?:\.\d+)?\s*(?:m|公尺|米)?", c)
                 if m:
                     v = int(m.group(1).replace(",", ""))
