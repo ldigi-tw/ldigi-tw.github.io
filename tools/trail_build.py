@@ -264,6 +264,7 @@ def fetch_xiaobaiyue(prev):
                     cur.append(c.strip())
         if cur: rows.append(cur)
         out = {}
+        dropped = []
 
         def clean(c):
             c = re.sub(r"\{\{[^{}]*\}\}", "", c)
@@ -293,8 +294,13 @@ def fetch_xiaobaiyue(prev):
                         h = v; break
             if name and h:
                 out.setdefault(no, [name, h])
+            else:
+                dropped.append((no, r[:4]))
         if len(out) < 95:
-            print(f"  小百岳解析 {title}：只有 {len(out)} 座；前幾列：{rows[:3]}"[:1500])
+            gone = [n for n in range(1, 101) if n not in out]
+            print(f"  小百岳解析 {title}：{len(out)} 座，缺編號 {gone}")
+            for d in dropped[:20]:
+                print("   丟掉的列", str(d)[:300])
         if len(out) >= 95:
             print(f"  小百岳：{len(out)} 座（{title}）")
             return [out[i] for i in sorted(out)]
@@ -326,6 +332,14 @@ def main():
     poi.sort(key=lambda p: (0 if p.get("b") else 1 if p.get("s") else 2, -(p.get("e") or 0)))
     praw = json.dumps({"v": 1, "items": poi, "baiyue_missing": miss_b, "xiaobaiyue_missing": miss_s}, ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(OUT, "poi.json"), "w", encoding="utf-8").write(praw)
+    if os.environ.get("POI_ONLY") == "1":   # 只更新地點（約 5 分鐘），步道格子不動
+        ip = os.path.join(OUT, "index.json")
+        idx = json.load(open(ip, encoding="utf-8"))
+        idx["poi"] = {"sha": hashlib.sha1(praw.encode()).hexdigest()[:12], "bytes": len(praw.encode()), "count": len(poi)}
+        idx["generated"] = time.strftime("%Y-%m-%d", time.gmtime())
+        open(ip, "w", encoding="utf-8").write(json.dumps(idx, ensure_ascii=False, indent=1))
+        print("只更新地點，完成")
+        return
 
     tiles, failed = build_trails()
     total = sum(1 for _ in chunks())
