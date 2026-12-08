@@ -1,6 +1,11 @@
 name: 山徑通步道與山岳資料（OpenStreetMap）
 on:
   workflow_dispatch:
+    inputs:
+      poi_only:
+        description: 只更新山峰／百岳／小百岳地點（不重抓步道，約 5 分鐘）
+        type: boolean
+        default: false
   schedule:
     - cron: "17 19 1 * *"   # 每月 2 日台灣時間 03:17 重跑
 permissions:
@@ -15,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 tools/trail_build.py
+        env:
+          POI_ONLY: ${{ inputs.poi_only && '1' || '0' }}
       - name: 有變動才提交
         run: |
           git config user.name "trail-bot"
