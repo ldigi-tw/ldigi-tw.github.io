@@ -105,7 +105,7 @@ CH = [
        "Four tabs at the bottom: <b>Map</b> (record and navigate), <b>Routes</b> (import or plan), <b>Trips</b> (results and stats) and <b>Settings</b>.")],
      [("第一次打開時允許「定位」（建議選「使用 App 期間」＋「精確位置」），記錄時才能在背景持續記軌跡。", "Allow Location the first time (While Using + Precise) so the track keeps recording in the background."),
       ("出發前在 Wi-Fi 下把要去的山區下載成離線地圖（第 4 章）。", "Before you go, download offline maps for the area on Wi-Fi (chapter 4)."),
-      ("（可選）在「路線」匯入 GPX 或用「規劃路線」畫一條，記錄時就能循線走、偏離會提醒。", "(Optional) Import a GPX or plan a route in Routes so you’re warned if you stray."),
+      ("（可選）在「路線」匯入 GPX，或用「規劃路線」（Pro）畫一條，記錄時就能循線走、偏離會提醒。", "(Optional) Import a GPX, or plan a route (Pro), in Routes so you’re warned if you stray."),
       ("在登山口按地圖頁下方的綠色「開始記錄」，會先跑一次「出發前安全檢查」，確認完就開始。", "At the trailhead tap the green Start button; a quick pre-trip safety check runs first."),
       ("下山後按「結束」→「結束並儲存」，這一趟就會出現在「紀錄」。", "When you’re done tap End → End & save; the trip appears under Trips.")],
      [("沒有路線也可以直接開始記錄。", "You can record without a route."),
@@ -121,7 +121,7 @@ CH = [
      [("「預計走完」會依你過去的步行速度自動調整；可在設定 → 記錄 →「我的步行速度」看或重設。", "ETA adapts to your own walking speed; see or reset it in Settings → Recording."),
       ("長時間行程可開「省電記錄模式」（設定 → 記錄），降低定位頻率。", "For long trips enable Power-saving recording in Settings → Recording.")],
      [("地圖左上角顯示座標（WGS84、TWD97、TWD67）、定位誤差與海拔；點一下切換精簡／完整，長按複製。", "Top-left shows coordinates (WGS84, TWD97, TWD67), accuracy and altitude; tap to switch, long-press to copy."),
-      ("點地圖任一點會畫出虛線並顯示直線距離與方位，按 ✕ 清除。", "Tap anywhere on the map to see straight-line distance and bearing; tap ✕ to clear.")]),
+      ("點地圖任一點會顯示直線距離與方位；在山區可以按「貼齊步道」改看沿步道要走多遠。如果只有一端在山區（例如你人在平地、點的是山上），會把山區那一段貼齊步道、平地那一段用直線，並分開顯示兩段距離；兩端附近都沒有步道資料時，「貼齊步道」會鎖住並說明原因。按 ✕ 清除。", "Tap anywhere on the map for straight-line distance and bearing; in the mountains tap ‘Snap to trail’ to see the distance along the trail. If only one end is in the mountains (you’re on flat land and tap a peak, say), the mountain part follows the trail and the flat part stays a straight line, with both distances shown; if neither end is near a trail the button is locked with an explanation. Tap ✕ to clear.")]),
 
     ("offroute", "⚠️", "偏離路線提醒與循跡返回", "Off-route alerts & backtrack", "offroute", "偏離時畫面上方出現橘色提示，告訴你往哪走、多遠回到原路", "An orange banner shows which way and how far to get back",
      [("記錄時如果有選路線，或按了「循跡返回」，App 會一直比對你和路線的距離。偏離超過設定距離並持續 20 秒，就會<b>通知＋震動＋語音</b>提醒；還沒回到路線每 60 秒再提醒一次，回到路線也會說「已回到路線」。",
@@ -146,14 +146,14 @@ CH = [
      []),
 
     ("routes", "🧭", "路線：匯入、規劃、貼齊步道", "Routes: import, plan, snap to trail", "planner", "路線規劃：依序點起點、停靠點、終點，自動沿步道計算", "Route planner: tap start, stops and end; the route follows real trails",
-     [("在 <b>路線</b> 分頁可以「匯入 GPX 路線」（從檔案 App、AirDrop、LINE 傳來的 GPX 都行），或「規劃新路線（貼齊步道）」。",
-       "In <b>Routes</b> you can import a GPX (from Files, AirDrop or a chat app) or plan a new route that snaps to trails."),
+     [("在 <b>路線</b> 分頁可以「匯入 GPX 路線」（免費；從檔案 App、AirDrop、LINE 傳來的 GPX 都行），或「規劃新路線（貼齊步道）」。<b>規劃路線（自己畫路線）是 Pro 功能</b>，月訂、年訂前 7 天免費。",
+       "In <b>Routes</b> you can import a GPX (free; from Files, AirDrop or a chat app) or plan a new route that snaps to trails. <b>Route planning is a Pro feature</b> (7-day free trial on monthly and yearly plans)."),
       ("<b>規劃路線</b>：在地圖上依序點 起點 → 停靠點 → 終點，App 會沿著 OpenStreetMap 的真實步道自動算出路線（離步道超過 300 公尺的點改用直線）。可以搜尋地名加入停靠點、按「原路返回」自動補上回程、在山屋設「這裡過夜」把行程分成第 1 天、第 2 天……，按「復原」撤銷上一步。",
        "<b>Plan a route</b>: tap start → stops → end and the app routes along real OpenStreetMap trails (points over 300 m from a trail are joined straight). Add stops by search, tap ‘Out & back’ to add the return leg, mark a hut as an overnight stop to split the trip into Day 1, Day 2…, and Undo the last step."),
       ("存好的路線會顯示距離、累積爬升、最高點與依你速度估計的時間；之後可以「編輯」再改。開始記錄時選這條路線，就會沿路提醒。",
        "Saved routes show distance, ascent, high point and an estimated time based on your pace; edit them any time. Pick one when you start recording to get alerts along the way.")],
      [("多天行程（例如南湖大山三天兩夜）：每個過夜點設好，就會看到每天的距離。", "Multi-day trips: mark each overnight stop to see the distance per day."),
-      ("貼齊步道、搜尋都免費。", "Snapping and search are free.")],
+      ("免費版一樣可以匯入 GPX、搜尋山名，以及點地圖用「貼齊步道」看沿步道的距離。", "Free users can still import GPX, search, and tap the map to see along-trail distance.")],
      []),
 
     ("search", "🔍", "搜尋山名與座標", "Search peaks & coordinates", "search", "搜尋：山峰、百岳、小百岳、山屋、登山口、水源", "Search peaks, huts, trailheads and water sources",
@@ -190,13 +190,13 @@ CH = [
      [], [("天氣請看中央氣象署山區預報，管制請看林業及自然保育署、國家公園公告。", "Use the official CWA mountain forecast and park/forestry notices.")]),
 
     ("guardian", "👨‍👩‍👧", "留守人通報", "Emergency contacts (trip plan)", "guardian", "留守人：預計下山時間、同行人數、裝備、聯絡人", "Trip plan: expected return, party size, gear and contacts",
-     [("在 <b>設定 → 留守人通報</b> 填預計下山時間、同行人數、裝備，從通訊錄選留守人（家人、山友），按「建立行程並傳給留守人」。留守人<b>不用安裝 App、不用註冊</b>。",
-       "In <b>Settings → Emergency contacts</b> enter your expected return time, party size and gear, pick contacts (family, friends) and tap ‘Create trip & notify’. Contacts <b>don’t need the app or an account</b>."),
+     [("<b>留守人通報是 Pro 功能</b>（月訂、年訂前 7 天免費），最多可設 3 位留守人。在 <b>設定 → 留守人通報</b> 填預計下山時間、同行人數、裝備，從通訊錄選留守人（家人、山友），按「建立行程並傳給留守人」。留守人<b>不用安裝 App、不用註冊</b>。",
+       "<b>Emergency contacts are a Pro feature</b> (7-day free trial), with up to 3 contacts. In <b>Settings → Emergency contacts</b> enter your expected return time, party size and gear, pick contacts (family, friends) and tap ‘Create trip & notify’. Contacts <b>don’t need the app or an account</b>."),
       ("記錄中會定時回傳位置。下山後按「結束並儲存」會通知留守人「平安下山」；如果晚了，記錄頁可以一鍵「延後 1 小時」。逾時沒按平安下山，系統會通知每一位留守人，並附上最後位置頁面。",
        "While recording your position is sent periodically. Ending the trip tells contacts you’re safely down; running late? tap ‘+1 hour’. If you’re overdue, every contact is notified with a link to your last position."),
       ("如果通報服務暫時無法使用，App 會改用「把行程文字傳給留守人」的備案方式，畫面上會標示「無自動逾時通知」。",
        "If the service is unavailable, the app falls back to sending the plan as a message and shows ‘no automatic overdue alert’.")],
-     [], [("免費版可以設 3 位留守人，Pro 可以設更多。", "Free: up to 3 contacts; Pro: more.")]),
+     [], [("留守人最多 3 位；免費版沒有留守人通報，求救頁與其他安全功能照常可用。", "Up to 3 contacts. The free plan has no emergency-contact alerts; SOS and other safety features still work.")]),
 
     ("sos", "🆘", "求救頁", "SOS screen", "sos", "求救頁：大字座標、一鍵 119／112／110、預填位置簡訊", "Big coordinates, one-tap 119/112/110 and a prefilled location SMS",
      [("地圖右側紅色 <b>SOS</b> 打開求救頁：大字顯示你的座標（WGS84、TWD97、度分秒）、海拔與誤差，一鍵撥打 <b>119 消防救護、112 行動緊急、110 警察</b>，或傳送已預填座標、路線、人數的位置簡訊。不需要網路。",
@@ -232,7 +232,7 @@ CH = [
        "<b>GPX in and out</b>: GPX files from hiking sites or other apps import via Share → Trailbook or Files; export your own trips as GPX for Strava, Garmin or friends, or save them as routes to follow later."),
       ("<b>座標輸入格式</b>：搜尋框支援 WGS84 十進位 <code>24.123, 121.456</code> 與 TWD97 <code>276653 2688169</code>（別人給你度分秒時，先換成十進位）。報案時長按左上座標可直接複製；TWD67 是近似換算，誤差約數公尺。",
        "<b>Coordinate formats</b>: search accepts decimal WGS84 <code>24.123, 121.456</code> and TWD97 <code>276653 2688169</code> (convert DMS to decimal first). Long-press the coordinates to copy them for rescuers; TWD67 is approximate (a few metres)."),
-      ("<b>量距離找方向</b>：點地圖上的水源、岔路或山屋，會畫虛線並顯示直線距離與方位角，邊走邊更新；搭配「面向朝上」地圖方向更容易判斷要往哪走。",
+      ("<b>量距離找方向</b>：點地圖上的水源、岔路或山屋，會畫虛線並顯示直線距離與方位角，邊走邊更新；按「貼齊步道」就改成沿步道的實線與實際要走的距離；搭配「面向朝上」地圖方向更容易判斷要往哪走。",
        "<b>Measure & bearing</b>: tap water, a junction or a hut to see straight-line distance and bearing, updated as you walk; use heading-up orientation to read direction more easily."),
       ("<b>省電組合</b>：飛航模式（GPS 照樣能用）＋省電記錄模式＋螢幕調暗＋資訊框收折，可以大幅延長電力；記錄頁會顯示估計還能記錄幾小時。需要打電話時再關閉飛航模式。",
        "<b>Battery combo</b>: airplane mode (GPS still works) + power-saving recording + dim screen + collapsed panel greatly extends battery — the panel shows estimated hours left. Turn airplane mode off only when you need to call."),
@@ -247,22 +247,22 @@ CH = [
     ("scenarios", "🧗", "情境教學", "Scenarios", "route", "照著匯入的路線走：距離、爬升、最高點出發前先掌握", "Following an imported route",
      [("<b>單日郊山（例：七星山）</b>：下載離線地圖 → 不選路線直接「開始記錄」→ 回到登山口「結束並儲存」。想沿原路下山就按「循跡返回」。",
        "<b>Day hike</b>: download maps → start without a route → End & save at the trailhead. Use Backtrack to return the same way."),
-      ("<b>百岳單攻（例：合歡北峰）</b>：匯入或規劃路線 → 出發前檢查看「最晚折返時間」→ 設留守人與預計下山時間 → 記錄中偏離會提醒，到山頂自動登頂、拍登頂照。",
-       "<b>Single-day summit</b>: import or plan a route → check the latest turnaround time → set contacts → you’ll be warned off-route, the summit is logged automatically and you can snap a summit photo."),
+      ("<b>百岳單攻（例：合歡北峰）</b>：匯入或規劃路線 → 出發前檢查看「最晚折返時間」→ 設留守人與預計下山時間（Pro）→ 記錄中偏離會提醒，到山頂自動登頂、拍登頂照。",
+       "<b>Single-day summit</b>: import or plan a route → check the latest turnaround time → set contacts (Pro) → you’ll be warned off-route, the summit is logged automatically and you can snap a summit photo."),
       ("<b>多天縱走（例：南湖大山三天兩夜）</b>：用路線規劃在每個山屋設「這裡過夜」，看每天距離 → 沿線下載兩種離線地圖 → 開省電記錄 → 每晚到山屋按「暫停」、隔天「繼續」，同一趟會完整記在一起；預計下山時間有變就「延後 1 小時」。",
        "<b>Multi-day traverse</b>: plan with overnight stops to see daily distance → download two map types along the route → enable power saving → Pause at night and Resume next morning so it stays one trip; push your return time with ‘+1 hour’ if needed."),
       ("<b>原路折返（例：南湖圈谷來回）</b>：規劃時按「原路返回」，App 會知道你在去程還是回程，不會把回程誤判成偏離。",
        "<b>Out and back</b>: tap ‘Out & back’ when planning; the app knows whether you’re on the way up or down."),
       ("<b>覺得走錯了</b>：先停下來 → 看偏離提示的方向與距離 → 按「循跡返回」沿原路回到最後確定的位置 → 不要硬切陡坡或溪谷 → 天色將暗、體力不足就打開求救頁，把座標傳給留守人或撥 112。",
        "<b>Think you’re lost?</b> Stop → read the direction and distance in the off-route banner → Backtrack to your last known point → don’t cut down steep slopes or gullies → if it’s getting dark or you’re exhausted, open SOS and send your position or call 112."),
-      ("<b>帶家人、新手</b>：把家人設成留守人，對方不用裝 App；下山後一鍵「平安下山」，家人就放心。",
-       "<b>Hiking with family or beginners</b>: add family as contacts — no app needed — and tap ‘safely down’ when you’re back.")],
+      ("<b>帶家人、新手</b>：把家人設成留守人（Pro），對方不用裝 App；下山後一鍵「平安下山」，家人就放心。",
+       "<b>Hiking with family or beginners</b>: add family as contacts (Pro) — no app needed — and tap ‘safely down’ when you’re back.")],
      [], []),
     ("pro", "⭐", "免費與 Pro", "Free vs Pro", None, "", "",
-     [("<b>核心安全功能永遠免費</b>：登山記錄、離線地圖、循跡返回、偏離提醒、出發前檢查、求救頁、留守人（3 位）、路線匯入與規劃、搜尋、百岳收集、登頂照片、排行榜。",
-       "<b>Core safety features are always free</b>: recording, offline maps, backtrack, off-route alerts, pre-trip check, SOS, emergency contacts (3), route import and planning, search, peak collection, summit photos and leaderboards."),
-      ("<b>Pro</b>：無廣告、更多留守人、航點照片顯示在地圖上、全部行程統計與年度報告、高度剖面。月訂、年訂前 7 天免費，試用結束前一天會提醒；也有終身買斷。價格以 App Store 顯示為準，在設定頁可以「恢復購買」。",
-       "<b>Pro</b>: no ads, more contacts, waypoint photos on the map, full stats and yearly report, elevation profile. Monthly and yearly plans include a 7-day free trial (you’re reminded the day before it ends); lifetime is also available. Prices are shown in the App Store; use Restore Purchases in Settings.")],
+     [("<b>核心安全功能永遠免費</b>：登山記錄、離線地圖、循跡返回、偏離提醒、出發前檢查、求救頁、匯入 GPX 路線、搜尋、點地圖量距離（山區可貼齊步道）、百岳收集、登頂照片、排行榜。",
+       "<b>Core safety features are always free</b>: recording, offline maps, backtrack, off-route alerts, pre-trip check, SOS, GPX import, search, tap-to-measure with snap to trail, peak collection, summit photos and leaderboards."),
+      ("<b>Pro</b>：無廣告、路線規劃（自己畫路線、貼齊步道、多天行程）、留守人通報（最多 3 位）、航點照片顯示在地圖上、全部行程統計與年度報告、高度剖面。月訂、年訂前 7 天免費，試用結束前一天會提醒；也有終身買斷。價格以 App Store 顯示為準，在設定頁可以「恢復購買」。",
+       "<b>Pro</b>: no ads, route planning (draw routes, snap to trails, multi-day), emergency contacts (up to 3), waypoint photos on the map, full stats and yearly report, elevation profile. Monthly and yearly plans include a 7-day free trial (you’re reminded the day before it ends); lifetime is also available. Prices are shown in the App Store; use Restore Purchases in Settings.")],
      [], []),
 
     ("faq", "❓", "常見問題與安全提醒", "FAQ & safety notes", None, "", "",
@@ -359,8 +359,8 @@ def manual(L):
             body += '<ol class="steps">' + "".join(f"<li>{t(L, a, b)}</li>" for a, b in steps) + "</ol>"
         body += "".join(f'<div class="tip">{t(L, a, b)}</div>' for a, b in tips)
         if cid == "pro":
-            body += (f'<div class="pro"><div><b>{t(L, "免費", "Free")}</b><br>{t(L, "記錄・離線地圖・循跡返回・偏離提醒・安全檢查・求救・留守人 3 位・路線規劃・搜尋・百岳收集・登頂照片・排行榜", "Recording · offline maps · backtrack · off-route alerts · safety check · SOS · 3 contacts · route planning · search · peak collection · summit photos · leaderboards")}</div>'
-                     f'<div class="p"><b>Pro ⭐</b><br>{t(L, "無廣告・更多留守人・航點照片上地圖・全部統計與年度報告・高度剖面", "No ads · more contacts · waypoint photos on map · full stats & yearly report · elevation profile")}</div></div>')
+            body += (f'<div class="pro"><div><b>{t(L, "免費", "Free")}</b><br>{t(L, "記錄・離線地圖・循跡返回・偏離提醒・安全檢查・求救・匯入 GPX・搜尋・量距離貼齊步道・百岳收集・登頂照片・排行榜", "Recording · offline maps · backtrack · off-route alerts · safety check · SOS · GPX import · search · along-trail distance · peak collection · summit photos · leaderboards")}</div>'
+                     f'<div class="p"><b>Pro ⭐</b><br>{t(L, "無廣告・路線規劃・留守人通報（3 位）・航點照片上地圖・全部統計與年度報告・高度剖面", "No ads · route planning · emergency contacts (3) · waypoint photos on map · full stats & yearly report · elevation profile")}</div></div>')
         fig = figure(L, img, t(L, cz, ce)) if img else ""
         secs.append(f'<section class="ch" id="{cid}"><h2><span class="n">{i}</span>{ico} {t(L, tz, te)}</h2>'
                     f'<div class="grid{"" if img else " noimg"}"><div>{body}</div>{fig}</div></section>')
@@ -408,17 +408,17 @@ def slides(L):
         _, ico, tz, te, img, cz, ce, paras, steps, tips = c
         pts = {
             "record": [("一鍵開始，App 被關掉也能接續", "One tap to start; resumes after a crash"), ("時間、距離、爬升、海拔（氣壓計＋GPS）", "Time, distance, ascent, altitude (barometer + GPS)"),
-                       ("預計走完、最晚折返（日落前 1 小時）", "ETA and latest turnaround (1 h before sunset)"), ("電量與還能記錄幾小時", "Battery and hours left"), ("航點、暫停、座標面板、點地圖量距離", "Waypoints, pause, coordinates, tap-to-measure")],
+                       ("預計走完、最晚折返（日落前 1 小時）", "ETA and latest turnaround (1 h before sunset)"), ("電量與還能記錄幾小時", "Battery and hours left"), ("航點、暫停、座標面板、點地圖量距離（可貼齊步道）", "Waypoints, pause, coordinates, tap-to-measure (snap to trail)")],
             "offline": [("魯地圖、國土測繪等高線／空照、OpenTopoMap、Apple", "Rudy Map, NLSC topo/aerial, OpenTopoMap, Apple"), ("下載目前畫面或沿線地圖，先看大小", "Download the view or along a route; see size first"),
                         ("底圖＋疊加圖層＋透明度", "Base map + overlay + opacity"), ("連不上自動換下一個圖源", "Automatic fallback"), ("MBTiles、自訂 XYZ", "MBTiles and custom XYZ")],
-            "routes": [("匯入 GPX：檔案、AirDrop、聊天 App", "Import GPX from Files, AirDrop, chat apps"), ("點起點→停靠點→終點，自動沿步道", "Tap start → stops → end; follows real trails"),
+            "routes": [("匯入 GPX：檔案、AirDrop、聊天 App", "Import GPX from Files, AirDrop, chat apps"), ("路線規劃（Pro）：點起點→停靠點→終點，自動沿步道", "Route planning (Pro): tap start → stops → end; follows real trails"),
                        ("原路返回、多天過夜（南湖圈谷）", "Out & back, multi-day overnights"), ("距離、爬升、依你的速度估時間", "Distance, ascent and time at your pace"), ("隨時編輯，記錄時沿路提醒", "Edit any time; alerts while recording")],
             "offroute": [("偏離 10／20／30 公尺（預設 20）", "Alert at 10 / 20 / 30 m (default 20)"), ("持續 20 秒才提醒，GPS 差時自動放寬", "After 20 s; widens when GPS is poor"),
                          ("通知＋震動＋語音，鎖螢幕也會說", "Notification, vibration and voice, even when locked"), ("回到路線也會告訴你", "Tells you when you’re back"), ("原路折返不會誤判", "Out-and-back aware")],
             "search": [("離線搜尋近兩萬個地點", "~20,000 places offline"), ("山峰、三角點、山屋、登山口、水源", "Peaks, survey points, huts, trailheads, water"),
                        ("百岳、小百岳特別標示", "Top 100 and Little 100 highlighted"), ("輸入 WGS84／TWD97 座標", "WGS84 or TWD97 coordinates"), ("一鍵加入路線規劃", "Add to a route in one tap")],
             "safety": [("8 項出發前檢查", "8 pre-trip checks"), ("離線地圖、管制、天氣、折返時間", "Maps, closures, weather, turnaround"), ("電量、留守人、求救頁、裝備與同行", "Battery, contacts, SOS, gear and group"), ("沒做完也能出發，標黃色提醒", "Unfinished items are flagged, not blocking")],
-            "guardian": [("預計下山時間、人數、裝備", "Expected return, party size, gear"), ("留守人不用裝 App、不用註冊", "Contacts need no app or account"),
+            "guardian": [("Pro 功能，最多 3 位留守人", "Pro feature, up to 3 contacts"), ("預計下山時間、人數、裝備", "Expected return, party size, gear"), ("留守人不用裝 App、不用註冊", "Contacts need no app or account"),
                          ("定時回傳位置，一鍵延後 1 小時", "Periodic position, +1 hour in one tap"), ("逾時自動通知每一位留守人", "Overdue alert to every contact"), ("平安下山一鍵通知", "‘Safely down’ in one tap")],
             "sos": [("大字座標：WGS84、TWD97、度分秒", "Large coordinates: WGS84, TWD97, DMS"), ("一鍵 119／112／110", "One tap 119 / 112 / 110"), ("預填位置簡訊（座標、路線、人數）", "Prefilled SMS with position, route, party"), ("不需網路，附沒訊號時的做法", "Works offline, with no-signal tips")],
             "peaks": [("百岳 100、小百岳 100 兩本收集冊", "Top 100 and Little 100 books"), ("走到山頂 60 公尺內自動登頂＋語音恭喜", "Auto-tick within 60 m + voice cheer"),
@@ -447,16 +447,16 @@ def slides(L):
         ("覺得走錯：停下 → 看提示方向 → 循跡返回 → 必要時開求救頁", "Lost? Stop → read the banner → backtrack → SOS if needed")]))
     add("plans", t(L, "免費與 Pro", "Free vs Pro"),
         f"<div class='cmp'><div><h3>{t(L, '免費', 'Free')}</h3>" + li([
-            ("登山記錄、循跡返回、偏離提醒", "Recording, backtrack, off-route alerts"), ("離線地圖（免費下載）", "Offline maps (free)"), ("出發前檢查、求救頁、留守人 3 位", "Safety check, SOS, 3 contacts"),
-            ("路線匯入與規劃、搜尋", "Route import & planning, search"), ("百岳收集、登頂照片、排行榜", "Peak collection, summit photos, leaderboards")]) +
+            ("登山記錄、循跡返回、偏離提醒", "Recording, backtrack, off-route alerts"), ("離線地圖（免費下載）", "Offline maps (free)"), ("出發前檢查、求救頁", "Safety check, SOS"),
+            ("匯入 GPX、搜尋、量距離貼齊步道", "GPX import, search, along-trail distance"), ("百岳收集、登頂照片、排行榜", "Peak collection, summit photos, leaderboards")]) +
         f"</div><div class='p'><h3>Pro ⭐</h3>" + li([
-            ("無廣告", "No ads"), ("更多留守人", "More contacts"), ("航點照片顯示在地圖上", "Waypoint photos on map"), ("全部統計與年度報告、高度剖面", "Full stats, yearly report, elevation profile"),
+            ("無廣告", "No ads"), ("路線規劃（自己畫路線）", "Route planning"), ("留守人通報（最多 3 位）", "Emergency contacts (up to 3)"), ("航點照片顯示在地圖上", "Waypoint photos on map"), ("全部統計與年度報告、高度剖面", "Full stats, yearly report, elevation profile"),
             ("月訂／年訂前 7 天免費，也有終身買斷", "7-day free trial on monthly/yearly; lifetime option")]) + "</div></div>")
     add("text", t(L, "第一次使用：5 步驟", "Getting started in 5 steps"), "<ol class='big'>" + "".join(f"<li>{t(L, a, b)}</li>" for a, b in [
         ("允許定位（使用 App 期間＋精確位置）", "Allow Location (While Using + Precise)"),
         ("在 Wi-Fi 下載要去的山區離線地圖", "Download offline maps on Wi-Fi"),
-        ("匯入或規劃路線（可略過）", "Import or plan a route (optional)"),
-        ("設定留守人與預計下山時間", "Set emergency contacts and return time"),
+        ("匯入 GPX 或規劃路線（規劃是 Pro；可略過）", "Import a GPX or plan a route (planning is Pro; optional)"),
+        ("設定留守人與預計下山時間（Pro）", "Set emergency contacts and return time (Pro)"),
         ("登山口按「開始記錄」，下山按「結束並儲存」", "Start at the trailhead; End & save when down")]) + "</ol>")
     add("cover", t(L, "安全上山，平安回家", "Hike safe, come home"),
         f'<p class="sub">{t(L, "完整說明書", "Full guide")}：<a href="{t(L, "manual.html", "manual-en.html")}">{t(L, "山徑通 使用說明書", "Trailbook User Guide")}</a></p><p class="small">{t(L, *LIC)}</p><p class="small">© 自由數位科技 Liberty Digital Technology</p>')
