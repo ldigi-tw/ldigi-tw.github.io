@@ -289,11 +289,29 @@ def kaohsiung():
     raw = local_raw("kaohsiung")
     if raw:   # 手動下載：{"files": {"小港": "<CSV>", ...}}（政府資料開放平臺 37 個區的資料集）
         for d, t in raw["files"].items():
+            dist = d if d.endswith("區") else d + "區"
             rows = list(csv.DictReader(io.StringIO(t.lstrip("\ufeff"))))
             for x in rows:
+                x["行政區"] = dist   # 少數列地址含逗號會錯欄，行政區一律用資料集本身的區
                 z = (x.get("責任區") or "").strip()
-                if z and not z.endswith("區"): x["責任區"] = f"第{z}責任區"
-            generic(c, rows, d if d.endswith("區") else d + "區")
+                if re.fullmatch(r"[一二三四五六七八九十]+", z): x["責任區"] = f"第{z}責任區"
+            generic(c, rows, dist)
+        # 車號：高雄「垃圾車到點時間預估」API 的 (區, 責任區, 車次) → 車號（tools/trash_kaohsiung_cars.txt，台灣網路手動更新）
+        # 有車號 App 才能對上「垃圾車動態資訊」API 的即時位置
+        cars = {}
+        cp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trash_kaohsiung_cars.txt")
+        if os.path.exists(cp):
+            for e in open(cp, encoding="utf-8").read().strip().split(";"):
+                a = e.split("|")
+                if len(a) == 4: cars[(a[0], a[1], a[2])] = a[3].rstrip("*")
+        norm = {"北鳳山區": "鳳山區", "南鳳山區": "鳳山區", "三民東區": "三民區", "三民西區": "三民區"}
+        hit = 0
+        for r in c.routes:
+            m = re.fullmatch(r"(?:第(.+)責任區|(.+?)) 車次(\S+)", r[1])
+            if not m: continue
+            car = cars.get((norm.get(r[0], r[0]), m.group(1) or m.group(2), m.group(3)), "")
+            if car: r[2] = r[3] = car; hit += 1
+        print(f"kaohsiung: {hit}/{len(c.routes)} 條路線對上車號", file=sys.stderr)
         for st in c.stops:   # 座標明顯不在高雄（原始資料打錯）就不用，避免「離我最近」跑錯
             if st[4] is None or st[5] is None or not (22.3 < st[4] < 23.5 and 120.1 < st[5] < 121.1): st[4] = st[5] = None
         return c
@@ -334,7 +352,7 @@ CITIES_TW = [("taoyuan", taoyuan), ("kaohsiung", kaohsiung), ("tainan", tainan)]
 LIVE = {
     "ntpc": {"name": "新北市", "url": "https://data.ntpc.gov.tw/api/datasets/28ab4122-60e1-4065-98e5-abccb69aaca6/csv/file", "fmt": "csv", "match": "lineid", "fields": {"key": "lineid", "car": "car", "time": "time", "lat": "latitude", "lng": "longitude"}, "every": 120},
     "taichung": {"name": "臺中市", "url": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=c923ad20-2ec6-43b9-b3ab-54527e99f7bc", "fmt": "json", "match": "car", "fields": {"key": "car", "car": "car", "time": "time", "lat": "Y", "lng": "X"}, "every": 600},
-    "kaohsiung": {"name": "高雄市", "url": "https://openapi.kcg.gov.tw/Api/Service/Get/aaf4ce4b-4ca8-43de-bfaf-6dc97e89cac0", "fmt": "json", "match": "car", "note": "高雄、臺南伺服器只接受台灣網路，App 端在台灣可直接讀；格式待 App 開發時確認", "every": 120},
+    "kaohsiung": {"name": "高雄市", "url": "https://openapi.kcg.gov.tw/Api/Service/Get/aaf4ce4b-4ca8-43de-bfaf-6dc97e89cac0", "fmt": "json", "match": "car", "fields": {"key": "car", "car": "car", "time": "time", "lat": "y", "lng": "x"}, "note": "伺服器只接受台灣網路（App 在台灣可直接讀）；2026-12-21 實測 {data:[{linid,car,time,location,x,y}]}", "every": 120},
     "kaohsiung_eta": {"name": "高雄市（到點時間預估）", "url": "https://openapi.kcg.gov.tw/Api/Service/Get/14fe516d-ac62-4905-9325-70daae7616bd", "fmt": "json", "every": 120},
     "tainan": {"name": "臺南市", "url": "https://soa.tainan.gov.tw/Api/Service/Get/2c8a70d5-06f2-4353-9e92-c40d33bcd969", "fmt": "json", "match": "car", "every": 120},
 }
