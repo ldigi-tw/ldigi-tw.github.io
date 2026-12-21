@@ -1,6 +1,6 @@
 {
  "v": "20261221",
- "updated": "2026-12-21 11:04",
+ "updated": "2026-12-21 11:09",
  "days": "日一二三四五六",
  "cities": [
   {
@@ -35,7 +35,7 @@
    "n": 20090,
    "routes": 374,
    "coords": 0.0,
-   "sha": "db5e754b7ae9",
+   "sha": "e24e56218329",
    "v": "20261221",
    "live": "taichung"
   },
@@ -81,11 +81,11 @@
    "en": "Kaohsiung",
    "file": "kaohsiung.json",
    "n": 16327,
-   "routes": 593,
+   "routes": 647,
    "coords": 0.905,
-   "sha": "cea3223c40c3",
+   "sha": "db22326ee8e4",
    "v": "20261221",
-   "live": ""
+   "live": "kaohsiung"
   }
  ],
  "live": {
@@ -122,7 +122,14 @@
    "url": "https://openapi.kcg.gov.tw/Api/Service/Get/aaf4ce4b-4ca8-43de-bfaf-6dc97e89cac0",
    "fmt": "json",
    "match": "car",
-   "note": "高雄、臺南伺服器只接受台灣網路，App 端在台灣可直接讀；格式待 App 開發時確認",
+   "fields": {
+    "key": "car",
+    "car": "car",
+    "time": "time",
+    "lat": "y",
+    "lng": "x"
+   },
+   "note": "伺服器只接受台灣網路（App 在台灣可直接讀）；2026-12-21 實測 {data:[{linid,car,time,location,x,y}]}",
    "every": 120
   },
   "kaohsiung_eta": {
