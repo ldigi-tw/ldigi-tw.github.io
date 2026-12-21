@@ -102,9 +102,24 @@ def ntpc():
         c.stop(ri, seq, x.get("name", ""), x.get("village", ""), fnum(x.get("latitude")), fnum(x.get("longitude")), hhmm(x.get("time")), yn(x, "garbage"), yn(x, "recycling"), yn(x, "foodscraps"))
     return c
 
+# 手動下載的原始檔（臺中、高雄擋國外網路，GitHub 雲端抓不到 → 董事長用台灣網路下載後放這裡）
+# 有原始檔的縣市優先用原始檔，資料日＝下載日；之後改由台灣的 Mac M1 自動抓時，刪掉原始檔即可
+LOCAL = os.environ.get("TRASH_LOCAL", os.path.join(os.path.dirname(os.path.abspath(__file__)), "trash_raw"))
+SRC_DATE = {}
+
+def local_raw(cid):
+    p = os.path.join(LOCAL, f"trash_raw_{cid}.json") if LOCAL else ""
+    if not (p and os.path.exists(p)): return None
+    j = json.load(open(p, encoding="utf-8"))
+    at = str(j.get("at", ""))
+    try: SRC_DATE[cid] = (datetime.datetime.fromisoformat(at.replace("Z", "+00:00")) + datetime.timedelta(hours=8)).strftime("%Y%m%d")
+    except Exception: pass
+    return j
+
 def taichung():
     c = City("taichung", "臺中市", "Taichung")
-    rows = json_rows("https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=68d1a87f-7baa-4b50-8408-c36a3a7eda68")
+    raw = local_raw("taichung")
+    rows = raw["rows"] if raw else json_rows("https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=68d1a87f-7baa-4b50-8408-c36a3a7eda68")
     order = [7, 1, 2, 3, 4, 5, 6]   # 資料 d1=週一…d7=週日 → 日一二三四五六
     for x in rows:
         g = "".join("1" if (x.get(f"g_d{d}_time_s") or "").strip() else "0" for d in order)
@@ -271,6 +286,17 @@ def taoyuan():
 def kaohsiung():
     """ 高雄：各區各一份「XX區垃圾清運路線及時間」（含經緯度）。伺服器只接受台灣網路 → 由 Mac M1 執行 """
     c = City("kaohsiung", "高雄市", "Kaohsiung")
+    raw = local_raw("kaohsiung")
+    if raw:   # 手動下載：{"files": {"小港": "<CSV>", ...}}（政府資料開放平臺 37 個區的資料集）
+        for d, t in raw["files"].items():
+            rows = list(csv.DictReader(io.StringIO(t.lstrip("\ufeff"))))
+            for x in rows:
+                z = (x.get("責任區") or "").strip()
+                if z and not z.endswith("區"): x["責任區"] = f"第{z}責任區"
+            generic(c, rows, d if d.endswith("區") else d + "區")
+        for st in c.stops:   # 座標明顯不在高雄（原始資料打錯）就不用，避免「離我最近」跑錯
+            if st[4] is None or st[5] is None or not (22.3 < st[4] < 23.5 and 120.1 < st[5] < 121.1): st[4] = st[5] = None
+        return c
     sets = [(t, u) for t, u in ckan_urls("https://data.kcg.gov.tw", "垃圾清運路線及時間") if "垃圾清運路線" in t]
     ok = 0
     for title, u in sets:
@@ -321,7 +347,10 @@ def main():
         try: old = {c["id"]: c for c in json.load(open(idx_path, encoding="utf-8")).get("cities", [])}
         except Exception: pass
     today = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
-    run = CITIES_TW if os.environ.get("TRASH_SET") == "tw" else CITIES
+    ts = os.environ.get("TRASH_SET", "")
+    if ts == "tw": run = CITIES_TW
+    elif ts == "local": run = [(cid, fn) for cid, fn in CITIES + CITIES_TW if local_raw(cid) is not None]
+    else: run = CITIES + [(cid, fn) for cid, fn in CITIES_TW if local_raw(cid) is not None]
     cities, warn = [], []
     for cid, fn in run:
         name = cid
@@ -338,16 +367,17 @@ def main():
             prev = old.get(c.cid, {}).get("n", 0)
             if n == 0 or (prev and n < prev * 0.5):
                 raise RuntimeError(f"筆數異常 {n}（上一版 {prev}）")
-            body = {"v": today.strftime("%Y%m%d"), "city": c.cid, "name": c.name, "en": c.en, "days": "日一二三四五六", "routes": c.routes, "stops": c.stops}
+            body = {"v": SRC_DATE.get(c.cid, today.strftime("%Y%m%d")), "city": c.cid, "name": c.name, "en": c.en, "days": "日一二三四五六", "routes": c.routes, "stops": c.stops}
             raw = json.dumps(body, ensure_ascii=False, separators=(",", ":"))
-            sha = hashlib.sha1(raw.encode()).hexdigest()[:12]
+            # sha 只看班表內容（不含日期）：內容沒變就不重寫檔案，App 不用重新下載
+            sha = hashlib.sha1(json.dumps([c.routes, c.stops], ensure_ascii=False).encode()).hexdigest()[:12]
             path = os.path.join(OUT, c.cid + ".json")
             if old.get(c.cid, {}).get("sha") != sha:
                 open(path, "w", encoding="utf-8").write(raw)
             coords = sum(1 for s in c.stops if s[4] is not None)
             cities.append({"id": c.cid, "name": c.name, "en": c.en, "file": c.cid + ".json", "n": n, "routes": len(c.routes),
-                           "coords": round(coords / n, 3), "sha": sha, "v": body["v"] if old.get(c.cid, {}).get("sha") != sha else old[c.cid].get("v", body["v"]),
-                           "live": c.cid if c.cid in LIVE else ""})
+                           "coords": round(coords / n, 3), "sha": sha, "v": SRC_DATE.get(c.cid, body["v"]),   # v＝資料日：最後一次成功向政府抓到資料的日期（手動檔＝下載日）
+                           "live": c.cid if "fields" in LIVE.get(c.cid, {}) else ""})   # 欄位對應確認過的才標「即時位置」
             print(f"OK {c.cid}: {n} 個清運點、{len(c.routes)} 條路線、有座標 {coords}", file=sys.stderr)
         except Exception as e:
             warn.append(f"{name}: {e}")
@@ -363,7 +393,7 @@ def main():
     idx = {"v": today.strftime("%Y%m%d"), "updated": today.strftime("%Y-%m-%d %H:%M"), "days": "日一二三四五六",
            "cities": cities, "live": LIVE,
            "license": "政府資料開放授權條款-第1版；資料來源：各縣市政府環境保護局（政府資料開放平臺 data.gov.tw）",
-           "note": "收運日依序為日一二三四五六；臺北、新竹市、基隆、桃園、高雄、臺南的一般垃圾收運日若資料未提供，依常見公告（週三、週日停收）；高雄、臺南由台灣網路的 Mac M1 抓取"}
+           "note": "收運日依序為日一二三四五六；臺北、新竹市、基隆、桃園、高雄、臺南的一般垃圾收運日若資料未提供，依常見公告（週三、週日停收）；臺中、高雄擋國外網路，暫時由董事長在台灣手動下載原始檔更新"}
     new = json.dumps(idx, ensure_ascii=False, indent=1)
     oldtxt = open(idx_path, encoding="utf-8").read() if os.path.exists(idx_path) else ""
     strip = lambda s: re.sub(r'"(v|updated)": "[^"]*",?', "", s)
