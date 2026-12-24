@@ -327,27 +327,37 @@ def kaohsiung():
     print(f"kaohsiung: {ok}/{len(sets)} 個區的資料集", file=sys.stderr)
     return c
 
+TAINAN_URL = "https://soa.tainan.gov.tw/Api/Service/Get/84df8cd6-8741-41ed-919c-5105a28ecd6d"   # 臺南市垃圾清運點資料（只接受台灣網路）
+
 def tainan():
-    """ 臺南：市府開放資料平臺找垃圾車清運點／路線資料集。伺服器只接受台灣網路 → 由 Mac M1 執行 """
+    """ 臺南：市府資料開放平台「臺南市垃圾清運點資料」（含座標、收運日、回收日）。
+    伺服器只接受台灣網路 → 由 Linode 主機經台灣出口抓原始檔（{"rows":[...]}），這裡只負責轉檔 """
     c = City("tainan", "臺南市", "Tainan")
-    for q in ("垃圾車 清運點", "垃圾清運路線", "垃圾車路線"):
-        try: sets = ckan_urls("https://data.tainan.gov.tw", q)
-        except Exception as e: print("WARN tainan CKAN", e, file=sys.stderr); continue
-        for title, u in sets:
-            if "垃圾" not in title or "位置" in title and "清運點" not in title: continue
-            try:
-                generic(c, rows_any(u))
-                print("tainan 使用", title, file=sys.stderr)
-            except Exception as e:
-                print("WARN tainan", title, e, file=sys.stderr)
-        if c.stops: break
+    raw = local_raw("tainan")
+    rows = raw["rows"] if raw else json_rows(TAINAN_URL)
+    def num(v):
+        try: return int(float(v))
+        except Exception: return 0
+    rows = sorted((x for x in rows if isinstance(x, dict)), key=lambda x: (str(x.get("AREA") or ""), num(x.get("ROUTEID")), num(x.get("ROUTEORDER"))))
+    for x in rows:
+        name = str(x.get("POINTNAME") or "").strip()
+        if not name: continue
+        rid = str(x.get("ROUTEID") or "").strip()
+        ri = c.route(str(x.get("AREA") or "").strip(), f"路線 {rid}" if rid else "未標示路線")
+        seq = num(x.get("ROUTEORDER")) or c.next_seq(ri)
+        g = days_any(str(x.get("WORKDAY") or x.get("WORDDAY") or ""), STD)
+        rs = str(x.get("RECYCLEDAY") or "").strip()
+        r = "0000000" if "無" in rs else days_any(rs, "")   # 「無清運」＝這個點不收資源回收
+        lat, lng = fnum(x.get("LATITUDE")), fnum(x.get("LONGITUDE"))
+        if lat is None or lng is None or not (22.8 < lat < 23.5 and 120.0 < lng < 120.7): lat = lng = None   # 座標明顯不在臺南就不用
+        c.stop(ri, seq, name, str(x.get("VILLAGE") or ""), lat, lng, hhmm(str(x.get("TIME") or "")), g, r, g)
     return c
 
 # 雲端（GitHub Actions）負責的 5 個縣市
 CITIES = [("taipei", taipei), ("ntpc", ntpc), ("hsinchu_city", hsinchu), ("keelung", keelung), ("yilan", yilan)]
 # 備用（目前停用，董事長 2026-12-05 決定先維持 6 縣市）：桃園、高雄、臺南從 GitHub 雲端連不到，
 # 需在台灣網路以 TRASH_SET=tw 執行；網址尚未實測。沒有排程會跑這組。
-# 2026-12-24 起：臺中、高雄（來源只接受台灣 IP）改由 Linode 主機每天經台灣出口抓原始檔，
+# 2026-12-24 起：臺中、高雄、臺南（來源只接受台灣 IP）改由 Linode 主機每天經台灣出口抓原始檔，
 # 再以 TRASH_SET=local 執行本程式轉檔並推回本倉庫（主機程式 /opt/trash_tw，說明見 AI-Knowledge）。雲端不再抓這兩市。
 CITIES_TW = [("taichung", taichung), ("taoyuan", taoyuan), ("kaohsiung", kaohsiung), ("tainan", tainan)]
 ORDER = ["taipei", "ntpc", "taichung", "hsinchu_city", "keelung", "yilan", "taoyuan", "kaohsiung", "tainan"]   # index.json 的縣市順序
@@ -415,7 +425,7 @@ def main():
     idx = {"v": today.strftime("%Y%m%d"), "updated": today.strftime("%Y-%m-%d %H:%M"), "days": "日一二三四五六",
            "cities": cities, "live": LIVE,
            "license": "政府資料開放授權條款-第1版；資料來源：各縣市政府環境保護局（政府資料開放平臺 data.gov.tw）",
-           "note": "收運日依序為日一二三四五六；臺北、新竹市、基隆、桃園、高雄、臺南的一般垃圾收運日若資料未提供，依常見公告（週三、週日停收）；臺中、高雄的資料來源只接受台灣網路，由台灣出口每日更新"}
+           "note": "收運日依序為日一二三四五六；臺北、新竹市、基隆、桃園、高雄、臺南的一般垃圾收運日若資料未提供，依常見公告（週三、週日停收）；臺中、高雄、臺南的資料來源只接受台灣網路，由台灣出口每日更新"}
     new = json.dumps(idx, ensure_ascii=False, indent=1)
     oldtxt = open(idx_path, encoding="utf-8").read() if os.path.exists(idx_path) else ""
     # 只忽略最上層的 v／updated；縣市的資料日（v）有前進就要寫入，App 才看得到「今天確認過」
