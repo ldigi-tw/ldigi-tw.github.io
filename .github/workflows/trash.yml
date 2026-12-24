@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: 抓 6 個縣市（臺北、新北、臺中、新竹市、基隆、宜蘭）並提交
+      - name: 抓 5 個縣市（臺北、新北、新竹市、基隆、宜蘭）並提交
         run: |
           git config user.name "trash-bot"
           git config user.email "actions@users.noreply.github.com"
-          # Mac M1 可能同時在推高雄／臺南：推送失敗就重抓最新版、重新產生 index 再推（最多 3 次）
+          # 臺中、高雄由 Linode 主機每天 10:30 經台灣出口更新（不在這裡抓）；兩邊若同時推：推送失敗就重抓最新版、重新產生 index 再推（最多 3 次）
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 tools/trash_build.py
