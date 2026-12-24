@@ -343,10 +343,14 @@ def tainan():
         if c.stops: break
     return c
 
-CITIES = [("taipei", taipei), ("ntpc", ntpc), ("taichung", taichung), ("hsinchu_city", hsinchu), ("keelung", keelung), ("yilan", yilan)]
+# 雲端（GitHub Actions）負責的 5 個縣市
+CITIES = [("taipei", taipei), ("ntpc", ntpc), ("hsinchu_city", hsinchu), ("keelung", keelung), ("yilan", yilan)]
 # 備用（目前停用，董事長 2026-12-05 決定先維持 6 縣市）：桃園、高雄、臺南從 GitHub 雲端連不到，
 # 需在台灣網路以 TRASH_SET=tw 執行；網址尚未實測。沒有排程會跑這組。
-CITIES_TW = [("taoyuan", taoyuan), ("kaohsiung", kaohsiung), ("tainan", tainan)]
+# 2026-12-24 起：臺中、高雄（來源只接受台灣 IP）改由 Linode 主機每天經台灣出口抓原始檔，
+# 再以 TRASH_SET=local 執行本程式轉檔並推回本倉庫（主機程式 /opt/trash_tw，說明見 AI-Knowledge）。雲端不再抓這兩市。
+CITIES_TW = [("taichung", taichung), ("taoyuan", taoyuan), ("kaohsiung", kaohsiung), ("tainan", tainan)]
+ORDER = ["taipei", "ntpc", "taichung", "hsinchu_city", "keelung", "yilan", "taoyuan", "kaohsiung", "tainan"]   # index.json 的縣市順序
 
 # App 直接讀的即時位置 API（不經過我們的伺服器；改網址只要改這裡，App 不用發新版）
 LIVE = {
@@ -405,16 +409,17 @@ def main():
         print("全部失敗，不更新", file=sys.stderr); sys.exit(1)
     # 另一台機器負責的縣市（雲端↔Mac M1）原樣保留，不會被這次執行刪掉
     mine = {cid for cid, _ in run}
-    order = [cid for cid, _ in CITIES + CITIES_TW]
+    order = ORDER
     cities += [v for k, v in old.items() if k not in mine]
     cities.sort(key=lambda e: order.index(e["id"]) if e["id"] in order else 99)
     idx = {"v": today.strftime("%Y%m%d"), "updated": today.strftime("%Y-%m-%d %H:%M"), "days": "日一二三四五六",
            "cities": cities, "live": LIVE,
            "license": "政府資料開放授權條款-第1版；資料來源：各縣市政府環境保護局（政府資料開放平臺 data.gov.tw）",
-           "note": "收運日依序為日一二三四五六；臺北、新竹市、基隆、桃園、高雄、臺南的一般垃圾收運日若資料未提供，依常見公告（週三、週日停收）；臺中、高雄擋國外網路，暫時由董事長在台灣手動下載原始檔更新"}
+           "note": "收運日依序為日一二三四五六；臺北、新竹市、基隆、桃園、高雄、臺南的一般垃圾收運日若資料未提供，依常見公告（週三、週日停收）；臺中、高雄的資料來源只接受台灣網路，由台灣出口每日更新"}
     new = json.dumps(idx, ensure_ascii=False, indent=1)
     oldtxt = open(idx_path, encoding="utf-8").read() if os.path.exists(idx_path) else ""
-    strip = lambda s: re.sub(r'"(v|updated)": "[^"]*",?', "", s)
+    # 只忽略最上層的 v／updated；縣市的資料日（v）有前進就要寫入，App 才看得到「今天確認過」
+    strip = lambda s: re.sub(r'(?m)^ "(v|updated)": "[^"]*",?', "", s)
     if strip(new) != strip(oldtxt):
         open(idx_path, "w", encoding="utf-8").write(new)
     if warn: print("::warning::" + "；".join(warn))
