@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "updated": "2026-12-26T00:00:00+08:00",
+  "count": 720,
+  "file": "answers/answers-v1.json",
+  "sha256": "fe155a733506c86eae86717ad544ca345a739ca2259cb457534082a4748fd615",
+  "bytes": 689655,
+  "min_app": {
+    "ios": "1.0.0",
+    "android": "1.0.0"
+  },
+  "limits": {
+    "basic_daily": 100,
+    "advanced_free_daily": 3,
+    "advanced_member_daily": 30,
+    "advanced_per_reward_ad": 1,
+    "reward_ads_daily_max": 5
+  }
+}

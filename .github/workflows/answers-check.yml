@@ -1,0 +1,30 @@
+name: answers-check
+
+# 解答之書（Answer Book: Ask & Know）資料檢查：answers/ 或檢查程式有變動時自動執行，不合格就失敗。
+on:
+  push:
+    paths:
+      - 'answers/**'
+      - 'tools/answers_check.py'
+      - '.github/workflows/answers-check.yml'
+  pull_request:
+    paths:
+      - 'answers/**'
+      - 'tools/answers_check.py'
+      - '.github/workflows/answers-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 檢查 answers/index.json 與解答檔
+        run: python3 tools/answers_check.py
