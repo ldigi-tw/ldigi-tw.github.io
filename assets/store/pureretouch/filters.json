@@ -1,0 +1,990 @@
+{
+ "version": 1,
+ "groups": [
+  {
+   "id": "portrait",
+   "zh": "人像",
+   "en": "Portrait"
+  },
+  {
+   "id": "japan",
+   "zh": "日系",
+   "en": "Airy"
+  },
+  {
+   "id": "film",
+   "zh": "膠片",
+   "en": "Film"
+  },
+  {
+   "id": "food",
+   "zh": "美食",
+   "en": "Food"
+  },
+  {
+   "id": "scenery",
+   "zh": "風景",
+   "en": "Scenery"
+  },
+  {
+   "id": "mood",
+   "zh": "質感",
+   "en": "Mood"
+  },
+  {
+   "id": "mono",
+   "zh": "黑白",
+   "en": "B&W"
+  }
+ ],
+ "filters": [
+  {
+   "id": "p_natural",
+   "zh": "自然",
+   "en": "Natural",
+   "group": "portrait",
+   "free": true,
+   "params": {
+    "exposure": 0,
+    "brightness": 8,
+    "contrast": -6,
+    "highlights": 0,
+    "shadows": 12,
+    "saturation": -4,
+    "vibrance": 0,
+    "warmth": 4,
+    "tint": 0,
+    "fade": 6,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false
+  },
+  {
+   "id": "p_cream",
+   "zh": "奶油",
+   "en": "Cream",
+   "group": "portrait",
+   "free": true,
+   "params": {
+    "exposure": 0,
+    "brightness": 12,
+    "contrast": -12,
+    "highlights": 0,
+    "shadows": 18,
+    "saturation": -10,
+    "vibrance": 0,
+    "warmth": 10,
+    "tint": 0,
+    "fade": 14,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#8A6A55",
+    "highlight": "#FFF1DC",
+    "strength": 22
+   }
+  },
+  {
+   "id": "p_peach",
+   "zh": "蜜桃",
+   "en": "Peach",
+   "group": "portrait",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 10,
+    "contrast": -8,
+    "highlights": 0,
+    "shadows": 14,
+    "saturation": 4,
+    "vibrance": 0,
+    "warmth": 6,
+    "tint": 10,
+    "fade": 8,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#7A5560",
+    "highlight": "#FFD9D2",
+    "strength": 26
+   }
+  },
+  {
+   "id": "p_clear",
+   "zh": "清透",
+   "en": "Clear",
+   "group": "portrait",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 14,
+    "contrast": 4,
+    "highlights": -10,
+    "shadows": 20,
+    "saturation": -6,
+    "vibrance": 0,
+    "warmth": -6,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 8,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false
+  },
+  {
+   "id": "p_porcelain",
+   "zh": "冷白",
+   "en": "Porcelain",
+   "group": "portrait",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 16,
+    "contrast": -4,
+    "highlights": 0,
+    "shadows": 16,
+    "saturation": -14,
+    "vibrance": 0,
+    "warmth": -12,
+    "tint": 0,
+    "fade": 6,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#56627A",
+    "highlight": "#F2F6FF",
+    "strength": 20
+   }
+  },
+  {
+   "id": "p_sunlit",
+   "zh": "暖陽",
+   "en": "Sunlit",
+   "group": "portrait",
+   "free": false,
+   "params": {
+    "exposure": 6,
+    "brightness": 0,
+    "contrast": 6,
+    "highlights": 0,
+    "shadows": 10,
+    "saturation": 6,
+    "vibrance": 0,
+    "warmth": 18,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#6B4A2E",
+    "highlight": "#FFE2A8",
+    "strength": 30
+   }
+  },
+  {
+   "id": "j_airy",
+   "zh": "空氣",
+   "en": "Airy",
+   "group": "japan",
+   "free": true,
+   "params": {
+    "exposure": 10,
+    "brightness": 0,
+    "contrast": -18,
+    "highlights": -12,
+    "shadows": 26,
+    "saturation": -12,
+    "vibrance": 0,
+    "warmth": -4,
+    "tint": 0,
+    "fade": 18,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false
+  },
+  {
+   "id": "j_mint",
+   "zh": "薄荷",
+   "en": "Mint",
+   "group": "japan",
+   "free": true,
+   "params": {
+    "exposure": 8,
+    "brightness": 0,
+    "contrast": -12,
+    "highlights": 0,
+    "shadows": 20,
+    "saturation": -8,
+    "vibrance": 0,
+    "warmth": -10,
+    "tint": -8,
+    "fade": 14,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#3F6B66",
+    "highlight": "#E9FFF6",
+    "strength": 26
+   }
+  },
+  {
+   "id": "j_aozora",
+   "zh": "青空",
+   "en": "Aozora",
+   "group": "japan",
+   "free": false,
+   "params": {
+    "exposure": 6,
+    "brightness": 0,
+    "contrast": -8,
+    "highlights": 0,
+    "shadows": 18,
+    "saturation": 2,
+    "vibrance": 0,
+    "warmth": -14,
+    "tint": 0,
+    "fade": 10,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#3D5C8A",
+    "highlight": "#EAF4FF",
+    "strength": 28
+   }
+  },
+  {
+   "id": "j_cotton",
+   "zh": "綿雲",
+   "en": "Cotton",
+   "group": "japan",
+   "free": false,
+   "params": {
+    "exposure": 12,
+    "brightness": 0,
+    "contrast": -22,
+    "highlights": 0,
+    "shadows": 30,
+    "saturation": -18,
+    "vibrance": 0,
+    "warmth": 2,
+    "tint": 0,
+    "fade": 24,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false
+  },
+  {
+   "id": "j_softfilm",
+   "zh": "膠感",
+   "en": "Soft Film",
+   "group": "japan",
+   "free": false,
+   "params": {
+    "exposure": 4,
+    "brightness": 0,
+    "contrast": -10,
+    "highlights": 0,
+    "shadows": 16,
+    "saturation": -6,
+    "vibrance": 0,
+    "warmth": 8,
+    "tint": 0,
+    "fade": 16,
+    "clarity": 0,
+    "grain": 22,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#4E5A52",
+    "highlight": "#FFF0D6",
+    "strength": 24
+   }
+  },
+  {
+   "id": "j_natsu",
+   "zh": "夏日",
+   "en": "Natsu",
+   "group": "japan",
+   "free": false,
+   "params": {
+    "exposure": 8,
+    "brightness": 0,
+    "contrast": -4,
+    "highlights": 0,
+    "shadows": 18,
+    "saturation": 10,
+    "vibrance": 14,
+    "warmth": 6,
+    "tint": 0,
+    "fade": 8,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false
+  },
+  {
+   "id": "f_classic",
+   "zh": "經典",
+   "en": "Classic",
+   "group": "film",
+   "free": true,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 10,
+    "highlights": 0,
+    "shadows": 0,
+    "saturation": -8,
+    "vibrance": 0,
+    "warmth": 6,
+    "tint": 0,
+    "fade": 12,
+    "clarity": 0,
+    "grain": 26,
+    "vignette": 14
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#2F4A4A",
+    "highlight": "#FFE8C2",
+    "strength": 28
+   }
+  },
+  {
+   "id": "f_gold",
+   "zh": "金色",
+   "en": "Gold",
+   "group": "film",
+   "free": true,
+   "params": {
+    "exposure": 4,
+    "brightness": 0,
+    "contrast": 8,
+    "highlights": 0,
+    "shadows": 0,
+    "saturation": 6,
+    "vibrance": 0,
+    "warmth": 20,
+    "tint": 0,
+    "fade": 8,
+    "clarity": 0,
+    "grain": 20,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#4A3A22",
+    "highlight": "#FFD98A",
+    "strength": 34
+   }
+  },
+  {
+   "id": "f_faded",
+   "zh": "褪色",
+   "en": "Faded",
+   "group": "film",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": -14,
+    "highlights": 0,
+    "shadows": 14,
+    "saturation": -20,
+    "vibrance": 0,
+    "warmth": 4,
+    "tint": 0,
+    "fade": 34,
+    "clarity": 0,
+    "grain": 18,
+    "vignette": 0
+   },
+   "mono": false
+  },
+  {
+   "id": "f_warmchrome",
+   "zh": "暖調",
+   "en": "Warm Chrome",
+   "group": "film",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 16,
+    "highlights": -10,
+    "shadows": -6,
+    "saturation": -4,
+    "vibrance": 0,
+    "warmth": 12,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 0,
+    "grain": 16,
+    "vignette": 18
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#3B2A22",
+    "highlight": "#FFDDB5",
+    "strength": 30
+   }
+  },
+  {
+   "id": "f_coolchrome",
+   "zh": "冷調",
+   "en": "Cool Chrome",
+   "group": "film",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 16,
+    "highlights": -8,
+    "shadows": 0,
+    "saturation": -10,
+    "vibrance": 0,
+    "warmth": -12,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 0,
+    "grain": 16,
+    "vignette": 18
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#22364A",
+    "highlight": "#DCEBFF",
+    "strength": 30
+   }
+  },
+  {
+   "id": "f_retro",
+   "zh": "復古",
+   "en": "Retro",
+   "group": "film",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 6,
+    "highlights": 0,
+    "shadows": 0,
+    "saturation": -16,
+    "vibrance": 0,
+    "warmth": 16,
+    "tint": 6,
+    "fade": 22,
+    "clarity": 0,
+    "grain": 34,
+    "vignette": 24
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#4A3B2A",
+    "highlight": "#F6D9A6",
+    "strength": 40
+   }
+  },
+  {
+   "id": "d_fresh",
+   "zh": "鮮味",
+   "en": "Fresh",
+   "group": "food",
+   "free": true,
+   "params": {
+    "exposure": 6,
+    "brightness": 0,
+    "contrast": 10,
+    "highlights": 0,
+    "shadows": 10,
+    "saturation": 14,
+    "vibrance": 16,
+    "warmth": 6,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 14,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false
+  },
+  {
+   "id": "d_cozy",
+   "zh": "暖食",
+   "en": "Cozy",
+   "group": "food",
+   "free": true,
+   "params": {
+    "exposure": 4,
+    "brightness": 0,
+    "contrast": 8,
+    "highlights": 0,
+    "shadows": 12,
+    "saturation": 8,
+    "vibrance": 0,
+    "warmth": 18,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 8,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#4A3322",
+    "highlight": "#FFE0B0",
+    "strength": 22
+   }
+  },
+  {
+   "id": "d_dessert",
+   "zh": "甜點",
+   "en": "Dessert",
+   "group": "food",
+   "free": false,
+   "params": {
+    "exposure": 10,
+    "brightness": 0,
+    "contrast": -6,
+    "highlights": 0,
+    "shadows": 18,
+    "saturation": 6,
+    "vibrance": 0,
+    "warmth": 4,
+    "tint": 8,
+    "fade": 8,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#6A4C5A",
+    "highlight": "#FFE6EC",
+    "strength": 22
+   }
+  },
+  {
+   "id": "d_cafe",
+   "zh": "咖啡",
+   "en": "Café",
+   "group": "food",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 14,
+    "highlights": 0,
+    "shadows": -4,
+    "saturation": -10,
+    "vibrance": 0,
+    "warmth": 14,
+    "tint": 0,
+    "fade": 10,
+    "clarity": 0,
+    "grain": 12,
+    "vignette": 20
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#3A2A1E",
+    "highlight": "#F2D9B8",
+    "strength": 30
+   }
+  },
+  {
+   "id": "s_vivid",
+   "zh": "鮮豔",
+   "en": "Vivid",
+   "group": "scenery",
+   "free": true,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 14,
+    "highlights": 0,
+    "shadows": 8,
+    "saturation": 22,
+    "vibrance": 20,
+    "warmth": 0,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 16,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false
+  },
+  {
+   "id": "s_sky",
+   "zh": "晴空",
+   "en": "Clear Sky",
+   "group": "scenery",
+   "free": true,
+   "params": {
+    "exposure": 4,
+    "brightness": 0,
+    "contrast": 10,
+    "highlights": -14,
+    "shadows": 0,
+    "saturation": 12,
+    "vibrance": 16,
+    "warmth": -10,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 12,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#244A7A",
+    "highlight": "#EAF5FF",
+    "strength": 20
+   }
+  },
+  {
+   "id": "s_forest",
+   "zh": "森林",
+   "en": "Forest",
+   "group": "scenery",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 10,
+    "highlights": 0,
+    "shadows": 10,
+    "saturation": 6,
+    "vibrance": 10,
+    "warmth": -4,
+    "tint": -12,
+    "fade": 0,
+    "clarity": 14,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#1F4A38",
+    "highlight": "#F1F7D8",
+    "strength": 26
+   }
+  },
+  {
+   "id": "s_sunset",
+   "zh": "夕陽",
+   "en": "Sunset",
+   "group": "scenery",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 12,
+    "highlights": -10,
+    "shadows": 0,
+    "saturation": 16,
+    "vibrance": 0,
+    "warmth": 24,
+    "tint": 8,
+    "fade": 0,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 14
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#4A2A4A",
+    "highlight": "#FFC27A",
+    "strength": 36
+   }
+  },
+  {
+   "id": "s_night",
+   "zh": "夜景",
+   "en": "Night",
+   "group": "scenery",
+   "free": false,
+   "params": {
+    "exposure": 8,
+    "brightness": 0,
+    "contrast": 18,
+    "highlights": -18,
+    "shadows": 22,
+    "saturation": 10,
+    "vibrance": 0,
+    "warmth": -8,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 18,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#1C2A5A",
+    "highlight": "#FFE1A8",
+    "strength": 26
+   }
+  },
+  {
+   "id": "s_mist",
+   "zh": "霧感",
+   "en": "Mist",
+   "group": "scenery",
+   "free": false,
+   "params": {
+    "exposure": 6,
+    "brightness": 0,
+    "contrast": -20,
+    "highlights": 0,
+    "shadows": 22,
+    "saturation": -16,
+    "vibrance": 0,
+    "warmth": -6,
+    "tint": 0,
+    "fade": 28,
+    "clarity": -20,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false
+  },
+  {
+   "id": "m_cinema",
+   "zh": "電影",
+   "en": "Cinematic",
+   "group": "mood",
+   "free": true,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 18,
+    "highlights": -12,
+    "shadows": -4,
+    "saturation": -6,
+    "vibrance": 0,
+    "warmth": 0,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 22
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#0F4A55",
+    "highlight": "#FFB978",
+    "strength": 44
+   }
+  },
+  {
+   "id": "m_blackgold",
+   "zh": "黑金",
+   "en": "Black Gold",
+   "group": "mood",
+   "free": true,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 24,
+    "highlights": 0,
+    "shadows": -12,
+    "saturation": -34,
+    "vibrance": 0,
+    "warmth": 18,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 18,
+    "grain": 0,
+    "vignette": 26
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#1A1A1A",
+    "highlight": "#FFC54A",
+    "strength": 40
+   }
+  },
+  {
+   "id": "m_morandi",
+   "zh": "莫蘭迪",
+   "en": "Morandi",
+   "group": "mood",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": -10,
+    "highlights": 0,
+    "shadows": 12,
+    "saturation": -32,
+    "vibrance": 0,
+    "warmth": 4,
+    "tint": 0,
+    "fade": 22,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#55606A",
+    "highlight": "#EDE3D6",
+    "strength": 26
+   }
+  },
+  {
+   "id": "m_moody",
+   "zh": "暗調",
+   "en": "Moody",
+   "group": "mood",
+   "free": false,
+   "params": {
+    "exposure": -10,
+    "brightness": 0,
+    "contrast": 20,
+    "highlights": -16,
+    "shadows": -10,
+    "saturation": -14,
+    "vibrance": 0,
+    "warmth": 0,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 14,
+    "grain": 0,
+    "vignette": 30
+   },
+   "mono": false,
+   "split": {
+    "shadow": "#1F2A3A",
+    "highlight": "#E8D8C0",
+    "strength": 24
+   }
+  },
+  {
+   "id": "b_bw",
+   "zh": "黑白",
+   "en": "B&W",
+   "group": "mono",
+   "free": true,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 8,
+    "highlights": 0,
+    "shadows": 0,
+    "saturation": 0,
+    "vibrance": 0,
+    "warmth": 0,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 0,
+    "grain": 0,
+    "vignette": 0
+   },
+   "mono": true
+  },
+  {
+   "id": "b_noir",
+   "zh": "高對比",
+   "en": "Noir",
+   "group": "mono",
+   "free": true,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 34,
+    "highlights": 10,
+    "shadows": -18,
+    "saturation": 0,
+    "vibrance": 0,
+    "warmth": 0,
+    "tint": 0,
+    "fade": 0,
+    "clarity": 22,
+    "grain": 0,
+    "vignette": 24
+   },
+   "mono": true
+  },
+  {
+   "id": "b_silver",
+   "zh": "銀鹽",
+   "en": "Silver",
+   "group": "mono",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 14,
+    "highlights": 0,
+    "shadows": 0,
+    "saturation": 0,
+    "vibrance": 0,
+    "warmth": 0,
+    "tint": 0,
+    "fade": 14,
+    "clarity": 0,
+    "grain": 40,
+    "vignette": 16
+   },
+   "mono": true
+  },
+  {
+   "id": "b_sepia",
+   "zh": "褐色",
+   "en": "Sepia",
+   "group": "mono",
+   "free": false,
+   "params": {
+    "exposure": 0,
+    "brightness": 0,
+    "contrast": 6,
+    "highlights": 0,
+    "shadows": 0,
+    "saturation": 0,
+    "vibrance": 0,
+    "warmth": 0,
+    "tint": 0,
+    "fade": 12,
+    "clarity": 0,
+    "grain": 16,
+    "vignette": 0
+   },
+   "mono": true,
+   "split": {
+    "shadow": "#3A2A1A",
+    "highlight": "#F2DDB8",
+    "strength": 70
+   }
+  }
+ ]
+}
