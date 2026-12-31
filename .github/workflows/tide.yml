@@ -1,0 +1,32 @@
+name: 潮汐預報資料更新（潮水幾點）
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 21 * * *"   # 每天台灣時間 05:40（氣象署每天凌晨更新）
+    - cron: "40 3 * * *"    # 台灣時間 11:40 再檢查一次；沒變就不提交
+permissions:
+  contents: write
+concurrency:
+  group: tide-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: 產生資料，有變動才提交
+        env:
+          CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
+        run: |
+          git config user.name "tide-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python3 tools/tide_build.py
+          git add tide/
+          git diff --cached --quiet && { echo "沒有變動"; exit 0; }
+          git commit -qm "data: 潮汐預報更新 $(TZ=Asia/Taipei date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            echo "推送衝突，第 $i 次重試"; sleep 15
+          done
+          exit 1
