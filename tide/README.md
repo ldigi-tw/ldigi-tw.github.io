@@ -6,7 +6,7 @@
 - 程式：`tools/tide_build.py`；排程：`.github/workflows/tide.yml`（每天台灣時間 05:40，11:40 再檢查一次）。
 - 抓取失敗、格式不對或地點數變少時整次不寫入，舊檔保留。內容沒變不會產生 commit。
 
-> 需要在本倉庫的 Actions 秘密設定放入 `CWA_API_KEY`。放好並跑過第一次之前，上面兩個網址還不存在（404）。
+> 更新流程需要本倉庫的 Actions 秘密設定 `CWA_API_KEY`；App 讀資料不需要金鑰。
 
 ## index.json（數字為示意）
 ```json
