@@ -1,0 +1,989 @@
+{
+ "version": 1,
+ "updated": "2027-01-02",
+ "languages": [
+  "zh",
+  "en"
+ ],
+ "notice": {
+  "zh": "這些是一般知識，不能代替訓練、裝備與救護人員。醫療內容以醫師與救護人員的指示為準。請出發前先讀，山上可能沒有網路。",
+  "en": "This is general knowledge. It does not replace training, equipment or rescuers. For medical matters follow doctors and emergency personnel. Read it before you go; there may be no signal in the mountains."
+ },
+ "labels": {
+  "first": {
+   "zh": "現在先做這 3 件事",
+   "en": "Do these 3 things now"
+  },
+  "steps": {
+   "zh": "接著這樣做",
+   "en": "Then"
+  },
+  "dont": {
+   "zh": "不要做",
+   "en": "Don’t"
+  },
+  "sources": {
+   "zh": "來源",
+   "en": "Sources"
+  },
+  "checked": {
+   "zh": "查核日期",
+   "en": "Checked"
+  }
+ },
+ "cards": [
+  {
+   "id": "lost",
+   "icon": "🧭",
+   "title": {
+    "zh": "迷路",
+    "en": "Lost"
+   },
+   "first": [
+    {
+     "zh": "停下來，不要再往前走。",
+     "en": "Stop. Do not keep walking."
+    },
+    {
+     "zh": "回想最後一個確定的地點；沒把握走回去，就留在原地。",
+     "en": "Think back to the last place you were sure of. If you can’t confidently return, stay put."
+    },
+    {
+     "zh": "撥 119 或 112，說出座標。",
+     "en": "Call 119 or 112 and give your coordinates."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "停（Stop）：先停下，讓自己冷靜。",
+     "en": "Stop: halt and calm down."
+    },
+    {
+     "zh": "想（Think）：在哪裡走錯？有把握才循原路回去。",
+     "en": "Think: where did you go wrong? Retrace your steps only if you are sure."
+    },
+    {
+     "zh": "看（Observe）：剩多少食物、水、裝備？附近有沒有石洞、樹洞可以避風雨？",
+     "en": "Observe: what food, water and gear are left? Is there a rock or tree hollow for shelter?"
+    },
+    {
+     "zh": "計畫（Plan）：分配水和食物，保暖，準備等待救援。",
+     "en": "Plan: ration food and water, keep warm and prepare to wait for rescue."
+    },
+    {
+     "zh": "吹哨子或呼喊，讓搜救人員找得到你。",
+     "en": "Blow a whistle or shout so searchers can find you."
+    },
+    {
+     "zh": "天黑、受傷或快沒力氣時，就不要再移動。",
+     "en": "If it is getting dark, or you are hurt or exhausted, stay where you are."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "不要往下切到溪谷：地形陡，有瀑布和深潭，水聲會蓋過呼喊，樹林也會擋住搜救視線。",
+     "en": "Don’t cut down into a valley: it is steep with falls and pools, water drowns out shouts and trees hide you from searchers."
+    },
+    {
+     "zh": "不要慌張亂走。",
+     "en": "Don’t wander in a panic."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "國家公園署：登山迷途 STOP 原則",
+      "en": "National Park Service of Taiwan: STOP when lost (Chinese video page)"
+     },
+     "url": "https://www.taiwan.nps.gov.tw/home/zh-tw/video/32781.html"
+    },
+    {
+     "name": {
+      "zh": "國家公園署：在國家公園迷路怎麼辦（英文）",
+      "en": "National Park Service of Taiwan: If you are lost during a hike"
+     },
+     "url": "https://www.taiwan.nps.gov.tw/home/en-us/ThemedArticles/31601.html"
+    },
+    {
+     "name": {
+      "zh": "內政部：登山迷途 STOP 口訣與求援",
+      "en": "Ministry of the Interior: STOP and calling for help (Chinese)"
+     },
+     "url": "https://www.moi.gov.tw/News_Content.aspx?n=2&s=260664"
+    },
+    {
+     "name": {
+      "zh": "內政部消防署：防災百問（災害搶救）",
+      "en": "National Fire Agency: Disaster Q&A, rescue (Chinese)"
+     },
+     "url": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484"
+    },
+    {
+     "name": {
+      "zh": "美國林務署：迷路時怎麼辦（英文）",
+      "en": "US Forest Service: If You Get Lost"
+     },
+     "url": "https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost"
+    }
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "injured",
+   "icon": "🩹",
+   "title": {
+    "zh": "受傷",
+    "en": "Injured"
+   },
+   "first": [
+    {
+     "zh": "先看四周安不安全，再靠近傷者。",
+     "en": "Check that the scene is safe before you approach."
+    },
+    {
+     "zh": "大量流血：用力直接壓住傷口。",
+     "en": "Heavy bleeding: press firmly and directly on the wound."
+    },
+    {
+     "zh": "撥 119 或 112。",
+     "en": "Call 119 or 112."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "懷疑骨折：讓受傷的地方不要動；傷口流血就直接加壓。",
+     "en": "Possible fracture: keep the injured part still; if it bleeds, apply direct pressure."
+    },
+    {
+     "zh": "撞到頭、頸或背：請他不要動，維持你發現他時的姿勢。",
+     "en": "Head, neck or back injury: tell them not to move and keep them in the position you found them."
+    },
+    {
+     "zh": "在身體下面墊東西隔開地面，加衣服保暖。",
+     "en": "Insulate them from the ground and add clothing."
+    },
+    {
+     "zh": "一直注意呼吸和反應有沒有變化。",
+     "en": "Keep watching breathing and responsiveness."
+    },
+    {
+     "zh": "止血帶只給受過訓練的人使用。",
+     "en": "Use a tourniquet only if you are trained."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "不要拉直或扳動受傷的手腳。",
+     "en": "Don’t straighten or move an injured limb."
+    },
+    {
+     "zh": "不要因為還能動就認定沒有骨折。",
+     "en": "Don’t assume it isn’t broken because it still moves."
+    },
+    {
+     "zh": "頭部受傷時，不要拿下安全帽，除非要做心肺復甦術。",
+     "en": "After a head injury don’t remove the helmet unless CPR is needed."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "美國紅十字會：大量出血（英文）",
+      "en": "American Red Cross: Life-threatening bleeding"
+     },
+     "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external"
+    },
+    {
+     "name": {
+      "zh": "美國紅十字會：骨折（英文）",
+      "en": "American Red Cross: Fractures"
+     },
+     "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/fractures"
+    },
+    {
+     "name": {
+      "zh": "美國紅十字會：頭頸與脊椎受傷（英文）",
+      "en": "American Red Cross: Head, neck and spinal injury"
+     },
+     "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/head-neck-spinal-injury"
+    },
+    {
+     "name": {
+      "zh": "蘇格蘭登山協會：山上求救（英文）",
+      "en": "Mountaineering Scotland: Calling for help"
+     },
+     "url": "https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help"
+    },
+    {
+     "name": {
+      "zh": "內政部消防署：防災百問（災害搶救）",
+      "en": "National Fire Agency: Disaster Q&A, rescue (Chinese)"
+     },
+     "url": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484"
+    }
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "cold",
+   "icon": "🥶",
+   "title": {
+    "zh": "很冷、一直發抖（失溫）",
+    "en": "Very cold, shivering (hypothermia)"
+   },
+   "first": [
+    {
+     "zh": "停止行進，馬上找地方避風避雨。",
+     "en": "Stop walking and get out of the wind and rain."
+    },
+    {
+     "zh": "脫掉濕衣服，換上乾的，頭和脖子也要包住。",
+     "en": "Take off wet clothes, put on dry ones and cover head and neck."
+    },
+    {
+     "zh": "撥 119 或 112；失溫是急症。",
+     "en": "Call 119 or 112. Hypothermia is an emergency."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "警訊：一直發抖、異常疲倦、手腳不靈活、說話不清楚、意識混亂。",
+     "en": "Warning signs: constant shivering, unusual tiredness, clumsiness, slurred speech, confusion."
+    },
+    {
+     "zh": "本來在發抖，後來不抖了卻沒有變暖，可能更嚴重。",
+     "en": "If shivering stops without warming up, it may be getting worse."
+    },
+    {
+     "zh": "先暖身體中間：胸口、脖子、頭、鼠蹊部。可以隔著乾的衣物或睡袋，用人的體溫取暖。",
+     "en": "Warm the centre of the body first: chest, neck, head and groin. Share body heat under dry layers."
+    },
+    {
+     "zh": "人清醒、能吞嚥時，小口喝溫的飲料。",
+     "en": "If awake and able to swallow, give small sips of a warm drink."
+    },
+    {
+     "zh": "昏迷的人動作要輕。沒有呼吸時，開始心肺復甦術，持續到救援到達。",
+     "en": "Handle an unconscious person gently. If not breathing, start CPR and continue until help arrives."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "不要喝酒或含咖啡因的飲料。",
+     "en": "No alcohol or caffeinated drinks."
+    },
+    {
+     "zh": "不要餵昏迷的人喝東西。",
+     "en": "Don’t give drinks to an unconscious person."
+    },
+    {
+     "zh": "不要急速加熱。",
+     "en": "Don’t rewarm rapidly."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "林業保育署南投分署 2026-12-24 提醒（中央社）",
+      "en": "Forestry and Nature Conservation Agency, Nantou, 24 Dec 2026 (CNA, Chinese)"
+     },
+     "url": "https://www.cna.com.tw/news/ahel/202612240234.aspx"
+    },
+    {
+     "name": {
+      "zh": "美國疾管中心：預防失溫（英文）",
+      "en": "US CDC: Preventing hypothermia"
+     },
+     "url": "https://www.cdc.gov/winter-weather/prevention/index.html"
+    },
+    {
+     "name": {
+      "zh": "美國紅十字會：失溫（英文）",
+      "en": "American Red Cross: Hypothermia"
+     },
+     "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/hypothermia"
+    }
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "altitude",
+   "icon": "🏔️",
+   "title": {
+    "zh": "高山不舒服（高山症）",
+    "en": "Feeling ill at altitude"
+   },
+   "first": [
+    {
+     "zh": "不要再往上走。",
+     "en": "Do not go any higher."
+    },
+    {
+     "zh": "停下來休息，告訴同伴。",
+     "en": "Stop, rest and tell your companions."
+    },
+    {
+     "zh": "走路不穩、意識混亂，或休息時也喘：馬上下降並撥 119 或 112。",
+     "en": "Unsteady, confused, or breathless at rest: descend at once and call 119 or 112."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "常見症狀：頭痛，加上噁心、沒胃口、疲倦、頭暈或睡不好。",
+     "en": "Common symptoms: headache plus nausea, poor appetite, tiredness, dizziness or poor sleep."
+    },
+    {
+     "zh": "症狀輕：在原地休息，到完全好了才再上升。休息時變嚴重，或 24 小時沒有好轉，就下降。",
+     "en": "Mild: rest where you are and go up only when fully recovered. Descend if it worsens at rest or doesn’t improve within 24 hours."
+    },
+    {
+     "zh": "嚴重：盡快下降至少 500 到 1,000 公尺，要有人陪同並注意地形。",
+     "en": "Severe: descend at least 500–1,000 m as soon as possible, accompanied and with care for the terrain."
+    },
+    {
+     "zh": "很喘、咳嗽或咳出泡沫痰：讓他上半身坐直、保暖，盡量不要讓他自己出力走。",
+     "en": "Very breathless, coughing or frothy sputum: keep them sitting upright and warm, and carry them if possible."
+    },
+    {
+     "zh": "腦水腫的人常說自己沒事；看到走路不穩或胡言亂語，就當成嚴重。",
+     "en": "People with brain swelling often insist they are fine; treat unsteadiness or confusion as severe."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "不要帶著症狀繼續上升。",
+     "en": "Don’t ascend with symptoms."
+    },
+    {
+     "zh": "還沒完全好，不要再上去。",
+     "en": "Don’t go back up before full recovery."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "國際山岳聯盟醫學委員會：高山病緊急處置（中文版）",
+      "en": "UIAA Medical Commission: Altitude illness (Chinese edition)"
+     },
+     "url": "https://theuiaa.org/documents/mountainmedicine/Chinese_Traditional_UIAA_MedCom_Rec_No_2_AMS_HAPE_HACE_2012_V3-2.pdf"
+    },
+    {
+     "name": {
+      "zh": "美國疾管中心：前往高海拔地區（英文）",
+      "en": "US CDC: Travel to high altitudes"
+     },
+     "url": "https://wwwnc.cdc.gov/travel/page/travel-to-high-altitudes?msclkid=4cfcdde5b42b11eca67b60ba432eb01d"
+    },
+    {
+     "name": {
+      "zh": "內政部消防署：防災百問（災害搶救）",
+      "en": "National Fire Agency: Disaster Q&A, rescue (Chinese)"
+     },
+     "url": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484"
+    }
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "night",
+   "icon": "🌙",
+   "title": {
+    "zh": "天快黑了",
+    "en": "Getting dark"
+   },
+   "first": [
+    {
+     "zh": "停止趕路，留在安全的地方。",
+     "en": "Stop pushing on and stay somewhere safe."
+    },
+    {
+     "zh": "趁天還亮，找能避風擋雨的地方。",
+     "en": "While there is light, find shelter from wind and rain."
+    },
+    {
+     "zh": "把保暖衣物全部穿上，把位置告訴留守人或 119。",
+     "en": "Put on all your warm layers and send your position to your contact or 119."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "石洞、樹洞可以避風雨；先確認不會落石、不靠近溪水。",
+     "en": "Rock or tree hollows can give shelter; check for rockfall and keep away from streams."
+    },
+    {
+     "zh": "身體下面墊背包、衣物，隔開冰冷的地面。",
+     "en": "Sit or lie on your pack or spare clothing to insulate yourself from the ground."
+    },
+    {
+     "zh": "分配水和食物，不要一次吃完。",
+     "en": "Ration food and water."
+    },
+    {
+     "zh": "聽到直升機或搜救人員時，到空曠處揮動顏色鮮豔的衣物、吹哨子。",
+     "en": "When you hear a helicopter or searchers, wave bright clothing in the open and blow a whistle."
+    },
+    {
+     "zh": "天亮後沒有把握就繼續等待。",
+     "en": "At daylight, keep waiting unless you are sure of the way."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "不要摸黑趕路找路。",
+     "en": "Don’t search for the trail in the dark."
+    },
+    {
+     "zh": "不要在河床或溪邊過夜。",
+     "en": "Don’t spend the night on a riverbed or by a stream."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "內政部消防署：防災百問（災害搶救）",
+      "en": "National Fire Agency: Disaster Q&A, rescue (Chinese)"
+     },
+     "url": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484"
+    },
+    {
+     "name": {
+      "zh": "內政部：登山迷途 STOP 口訣與求援",
+      "en": "Ministry of the Interior: STOP and calling for help (Chinese)"
+     },
+     "url": "https://www.moi.gov.tw/News_Content.aspx?n=2&s=260664"
+    },
+    {
+     "name": {
+      "zh": "美國林務署：迷路時怎麼辦（英文）",
+      "en": "US Forest Service: If You Get Lost"
+     },
+     "url": "https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost"
+    },
+    {
+     "name": {
+      "zh": "蘇格蘭登山協會：山上求救（英文）",
+      "en": "Mountaineering Scotland: Calling for help"
+     },
+     "url": "https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help"
+    },
+    {
+     "name": {
+      "zh": "中央氣象署：山區暴雨之溪水暴漲警示訊息",
+      "en": "Central Weather Administration: Stream surge alerts (Chinese)"
+     },
+     "url": "https://www.cwa.gov.tw/V8/assets/pdf/MountainStorm_QA_zhtw.pdf"
+    }
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "lightning",
+   "icon": "⚡",
+   "title": {
+    "zh": "打雷",
+    "en": "Lightning"
+   },
+   "first": [
+    {
+     "zh": "離開山頂、稜線和高處。",
+     "en": "Get off peaks, ridges and high ground."
+    },
+    {
+     "zh": "離開水邊、孤立的大樹和空曠處。",
+     "en": "Move away from water, isolated trees and open ground."
+    },
+    {
+     "zh": "等最後一聲雷之後至少 30 分鐘再走。",
+     "en": "Wait at least 30 minutes after the last thunder."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "附近有堅固的房子就進去；山上沒有安全避雷的地方，只能降低風險。",
+     "en": "Go into a solid building if one is near. Outdoors on a mountain nothing is truly safe; you can only reduce the risk."
+    },
+    {
+     "zh": "遠離鐵絲網、電線等會導電的東西。",
+     "en": "Stay away from wire fences, power lines and other conductors."
+    },
+    {
+     "zh": "移動時走穩，小心突然變強的風。",
+     "en": "Move steadily and watch for sudden strong gusts."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "不要躲在孤立的樹下。",
+     "en": "Don’t shelter under an isolated tree."
+    },
+    {
+     "zh": "不要躲在懸崖或突出的岩石下。",
+     "en": "Don’t shelter under a cliff or rocky overhang."
+    },
+    {
+     "zh": "不要平躺在地上。",
+     "en": "Don’t lie flat on the ground."
+    },
+    {
+     "zh": "不要把金屬物扛在身上，也不要奔跑。",
+     "en": "Don’t carry metal objects on your shoulder, and don’t run."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "美國國家氣象局：戶外避雷（英文）",
+      "en": "US National Weather Service: Lightning tips"
+     },
+     "url": "https://www.weather.gov/safety/lightning-tips"
+    },
+    {
+     "name": {
+      "zh": "中央氣象署：天然災害災防問答集",
+      "en": "Central Weather Administration: Natural hazards Q&A (Chinese)"
+     },
+     "url": "https://www.cwa.gov.tw/Data/service/notice/download/publish_20200310092516.pdf"
+    }
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "flood",
+   "icon": "🌊",
+   "title": {
+    "zh": "溪水暴漲",
+    "en": "Rising stream"
+   },
+   "first": [
+    {
+     "zh": "馬上離開溪邊，往高處走。",
+     "en": "Leave the stream now and go to higher ground."
+    },
+    {
+     "zh": "不要回頭拿裝備。",
+     "en": "Do not go back for gear."
+    },
+    {
+     "zh": "不要過溪，在高處等水退。",
+     "en": "Do not cross. Wait up high for the water to drop."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "前兆：上游傳來隆隆聲、溪水變混濁或變色、水面突然升高、水流變強、漂來樹枝。",
+     "en": "Warning signs: roaring upstream, water turning muddy, a sudden rise, stronger current, floating debris."
+    },
+    {
+     "zh": "你這裡沒下雨也可能暴漲，因為上游可能正在下大雨。",
+     "en": "It can surge even if it isn’t raining where you are, because of heavy rain upstream."
+    },
+    {
+     "zh": "已經被困在岩石或沙洲上：保持冷靜，大聲呼救，撥 119 或 112。",
+     "en": "If trapped on a rock or sandbar: stay calm, shout for help and call 119 or 112."
+    },
+    {
+     "zh": "水可能要好幾個小時才退，要有耐心。",
+     "en": "It can take hours for the water to fall. Be patient."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "不要涉水；水不深也可能把人沖倒。",
+     "en": "Don’t wade: even shallow fast water can knock you over."
+    },
+    {
+     "zh": "有人落水，不要貿然下水救，用繩子等物品在岸上救。",
+     "en": "If someone falls in, don’t jump in; help from the bank with a rope or similar."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "內政部消防署：防災百問（災害搶救）",
+      "en": "National Fire Agency: Disaster Q&A, rescue (Chinese)"
+     },
+     "url": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484"
+    },
+    {
+     "name": {
+      "zh": "中央氣象署：山區暴雨之溪水暴漲警示訊息",
+      "en": "Central Weather Administration: Stream surge alerts (Chinese)"
+     },
+     "url": "https://www.cwa.gov.tw/V8/assets/pdf/MountainStorm_QA_zhtw.pdf"
+    },
+    {
+     "name": {
+      "zh": "美國國家公園署：山洪（英文）",
+      "en": "US National Park Service: Flash floods"
+     },
+     "url": "https://www.nps.gov/zion/planyourvisit/flash-flood.htm"
+    }
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "bite",
+   "icon": "🐍",
+   "title": {
+    "zh": "被蛇或蜂咬傷、螫傷",
+    "en": "Snakebite or hornet sting"
+   },
+   "first": [
+    {
+     "zh": "離開蛇或蜂，保持冷靜。",
+     "en": "Move away from the snake or hornets and stay calm."
+    },
+    {
+     "zh": "拿掉戒指、手錶，免得腫起來拿不下。",
+     "en": "Take off rings and watches before swelling starts."
+    },
+    {
+     "zh": "盡快就醫；撥 119 或 112。",
+     "en": "Get medical care quickly; call 119 or 112."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "蛇咬：一律當成毒蛇處理，記住蛇的顏色、花紋和特徵。",
+     "en": "Snakebite: treat it as venomous. Remember its colour, pattern and features."
+    },
+    {
+     "zh": "蛇咬：在傷口上方 5 到 10 公分、靠近心臟那一側用彈性繃帶包紮，鬆緊以能插進一根手指為準，傷肢放低於心臟。",
+     "en": "Snakebite: wrap an elastic bandage 5–10 cm above the bite on the heart side, loose enough to slip one finger under, and keep the limb below the heart."
+    },
+    {
+     "zh": "遇到虎頭蜂：保護頭部，壓低身體，快速而穩定地離開。",
+     "en": "Hornets: cover your head, stay low and leave quickly and steadily."
+    },
+    {
+     "zh": "蜂螫：到安全的地方後，用肥皂和清水洗傷口，可以冰敷。",
+     "en": "Stings: once safe, wash with soap and water; a cold compress is fine."
+    },
+    {
+     "zh": "呼吸困難、臉或嘴唇腫、全身起疹、頭暈：可能是嚴重過敏，馬上撥 119 或 112。有醫師開的腎上腺素筆就照指示使用。",
+     "en": "Trouble breathing, swollen face or lips, widespread rash, dizziness: possible anaphylaxis. Call 119 or 112 at once and use a prescribed adrenaline auto-injector as directed."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "蛇咬不要切開傷口、不要用嘴吸、不要冰敷、不要喝酒。",
+     "en": "Snakebite: don’t cut, suck or ice the wound, and don’t drink alcohol."
+    },
+    {
+     "zh": "遇到蜂不要拍打、不要揮手、不要搖樹枝。",
+     "en": "Don’t swat at hornets, wave your arms or shake branches."
+    },
+    {
+     "zh": "不要因為還不痛就延後就醫。",
+     "en": "Don’t delay medical care because it doesn’t hurt yet."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "疾病管制署：毒蛇咬傷「五要五不」",
+      "en": "Taiwan CDC: Snakebite dos and don’ts (Chinese)"
+     },
+     "url": "https://www.cdc.gov.tw/Bulletin/Detail/DsOWi7xENcOvz-fprmlIXw?typeid=9"
+    },
+    {
+     "name": {
+      "zh": "衛生福利部：野外謹防蛇咬",
+      "en": "Ministry of Health and Welfare: Snakebite (Chinese)"
+     },
+     "url": "https://mohw.gov.tw/cp-16-22245-1.html"
+    },
+    {
+     "name": {
+      "zh": "林業及自然保育署：山上遇到虎頭蜂怎麼辦",
+      "en": "Forestry and Nature Conservation Agency: Hornets (Chinese)"
+     },
+     "url": "https://www.forest.gov.tw/0009872"
+    },
+    {
+     "name": {
+      "zh": "美國紅十字會：嚴重過敏反應（英文）",
+      "en": "American Red Cross: Anaphylaxis"
+     },
+     "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/allergic-reaction-anaphylaxis"
+    }
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "call",
+   "icon": "🆘",
+   "title": {
+    "zh": "要怎麼求救",
+    "en": "How to call for help"
+   },
+   "first": [
+    {
+     "zh": "撥 119；打不通就撥 112。",
+     "en": "Call 119; if it fails, call 112."
+    },
+    {
+     "zh": "說座標、幾個人、誰受傷、傷得怎樣。",
+     "en": "Give coordinates, number of people, who is hurt and how badly."
+    },
+    {
+     "zh": "留在原地等，手機省電。",
+     "en": "Stay where you are and save battery."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "照順序說：① 在哪裡（座標、附近的山或山屋）② 幾個人 ③ 受傷或生病的狀況，有沒有變嚴重 ④ 有什麼裝備 ⑤ 可以聯絡的電話。",
+     "en": "Say in order: 1) where you are (coordinates, nearest peak or hut) 2) how many people 3) injuries or illness and whether getting worse 4) your gear 5) phone numbers."
+    },
+    {
+     "zh": "訊號很弱時，先把求救簡訊按送出；手機抓到一點訊號就可能傳出去。",
+     "en": "With a weak signal, send a text: it may go out as soon as the phone catches a signal."
+    },
+    {
+     "zh": "消防署的「119 報案」App 可以用簡訊報案並附上座標，出發前先裝好。",
+     "en": "The National Fire Agency’s 119 app can report by text with coordinates. Install it before you go."
+    },
+    {
+     "zh": "國際通用求救信號：哨子吹 6 聲，或手電筒閃 6 下，每分鐘重複一次。",
+     "en": "International distress signal: 6 whistle blasts or 6 torch flashes, repeated every minute."
+    },
+    {
+     "zh": "聽到直升機時，到空曠處揮動顏色鮮豔的衣物。",
+     "en": "When you hear a helicopter, wave bright clothing in the open."
+    },
+    {
+     "zh": "啟動衛星求救器後不要移動，放在看得到天空的地方，救援到達前不要關掉。",
+     "en": "After triggering a satellite beacon, don’t move. Keep it in view of the sky and leave it on until rescuers arrive."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "報案後不要自己離開，除非那裡有危險。",
+     "en": "Don’t leave after calling unless the place is dangerous."
+    },
+    {
+     "zh": "不要一直滑手機，把電留給救援聯絡。",
+     "en": "Don’t drain the phone; save it for rescuers."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "內政部消防署：防災百問（災害搶救）",
+      "en": "National Fire Agency: Disaster Q&A, rescue (Chinese)"
+     },
+     "url": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484"
+    },
+    {
+     "name": {
+      "zh": "內政部消防署：發生山域事故時如何提高獲救機率",
+      "en": "National Fire Agency: Improving your chances of rescue (Chinese)"
+     },
+     "url": "https://www.nfa.gov.tw/cht/index.php?code=list&ids=597"
+    },
+    {
+     "name": {
+      "zh": "內政部消防署：119 報案 APP",
+      "en": "National Fire Agency: 119 reporting app (Chinese)"
+     },
+     "url": "https://www.nfa.gov.tw/cht/index.php?code=list&ids=1600"
+    },
+    {
+     "name": {
+      "zh": "國家公園署：登山迷途 STOP 原則",
+      "en": "National Park Service of Taiwan: STOP when lost (Chinese video page)"
+     },
+     "url": "https://www.taiwan.nps.gov.tw/home/zh-tw/video/32781.html"
+    },
+    {
+     "name": {
+      "zh": "蘇格蘭登山協會：山上求救（英文）",
+      "en": "Mountaineering Scotland: Calling for help"
+     },
+     "url": "https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help"
+    }
+   ],
+   "checked": "2027-01-02"
+  }
+ ],
+ "more": [
+  {
+   "id": "water",
+   "icon": "💧",
+   "title": {
+    "zh": "飲水",
+    "en": "Drinking water"
+   },
+   "first": [
+    {
+     "zh": "先分配剩下的水。",
+     "en": "Ration the water you have."
+    },
+    {
+     "zh": "溪水、山泉要先處理再喝。",
+     "en": "Treat stream or spring water before drinking."
+    },
+    {
+     "zh": "最可靠的方法是煮沸。",
+     "en": "Boiling is the most reliable method."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "水滾後再煮 1 分鐘；海拔約 2,000 公尺以上煮 3 分鐘。",
+     "en": "Keep at a rolling boil for 1 minute, or 3 minutes above about 2,000 m."
+    },
+    {
+     "zh": "不能煮時，先過濾，再照產品說明消毒。",
+     "en": "If you can’t boil, filter first, then disinfect as the product directs."
+    },
+    {
+     "zh": "水看起來清澈，也可能有病菌。",
+     "en": "Clear water can still carry germs."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "可能有化學污染的水不要喝，煮沸也沒用。",
+     "en": "Don’t drink water that may hold chemicals; boiling doesn’t remove them."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "美國疾管中心：登山露營的飲水處理（英文）",
+      "en": "US CDC: Water treatment when hiking"
+     },
+     "url": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html"
+    },
+    {
+     "name": {
+      "zh": "內政部消防署：防災百問（災害搶救）",
+      "en": "National Fire Agency: Disaster Q&A, rescue (Chinese)"
+     },
+     "url": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484"
+    }
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "rockfall",
+   "icon": "🪨",
+   "title": {
+    "zh": "落石與崩塌地",
+    "en": "Rockfall and landslides"
+   },
+   "first": [
+    {
+     "zh": "不要在落石區或崩塌地停留。",
+     "en": "Don’t stop in rockfall or landslide areas."
+    },
+    {
+     "zh": "不要在那裡拍照、休息。",
+     "en": "Don’t take photos or rest there."
+    },
+    {
+     "zh": "豪雨或颱風警報時不要上山。",
+     "en": "Don’t go up during heavy rain or typhoon warnings."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "出發前先查步道有沒有封閉。",
+     "en": "Check for trail closures before you go."
+    },
+    {
+     "zh": "避開陡峭和斷崖地形。",
+     "en": "Avoid steep ground and cliffs."
+    },
+    {
+     "zh": "隊伍不要拉太長，彼此保持聯絡。",
+     "en": "Keep the group close and in contact."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "不要走捷徑或自己開路。",
+     "en": "Don’t take shortcuts or make your own path."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "林業及自然保育署：塔山步道安全提醒",
+      "en": "Forestry and Nature Conservation Agency: Tashan Trail notices (Chinese)"
+     },
+     "url": "https://recreation.forest.gov.tw/Trail/RT?tr_id=080"
+    },
+    {
+     "name": {
+      "zh": "內政部消防署：防災百問（災害搶救）",
+      "en": "National Fire Agency: Disaster Q&A, rescue (Chinese)"
+     },
+     "url": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484"
+    }
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "snow",
+   "icon": "❄️",
+   "title": {
+    "zh": "雪季",
+    "en": "Snow season"
+   },
+   "first": [
+    {
+     "zh": "沒有雪地經驗，就由嚮導或教練帶。",
+     "en": "Without snow experience, go with a guide or instructor."
+    },
+    {
+     "zh": "帶冰爪、冰斧、頭盔，而且要會用。",
+     "en": "Carry crampons, ice axe and helmet, and know how to use them."
+    },
+    {
+     "zh": "天氣變壞或身體不舒服，早點撤退。",
+     "en": "Turn back early if the weather worsens or you feel unwell."
+    }
+   ],
+   "steps": [
+    {
+     "zh": "穿著分層：排汗、保暖、防風防水；另外帶帽子、手套、保暖襪、頭燈、行動糧。",
+     "en": "Dress in layers: wicking, warm, wind- and waterproof. Add hat, gloves, warm socks, headlamp and snacks."
+    },
+    {
+     "zh": "碎石坡、陡坡和曬不到太陽的路段，融雪後會再結冰，特別滑。",
+     "en": "Scree, steep slopes and shaded sections refreeze after thaw and are very slippery."
+    },
+    {
+     "zh": "把行程和撤退計畫告訴留守人。",
+     "en": "Tell your contact your plan and your retreat plan."
+    }
+   ],
+   "dont": [
+    {
+     "zh": "裝備不夠或路況不好時，不要勉強前進。",
+     "en": "Don’t push on with inadequate gear or bad conditions."
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "zh": "林業保育署南投分署 2026-12-24 提醒（中央社）",
+      "en": "Forestry and Nature Conservation Agency, Nantou, 24 Dec 2026 (CNA, Chinese)"
+     },
+     "url": "https://www.cna.com.tw/news/ahel/202612240234.aspx"
+    },
+    {
+     "name": {
+      "zh": "雪霸國家公園管理處 2026-12-30 提醒（中央社）",
+      "en": "Shei-Pa National Park, 30 Dec 2026 (CNA, Chinese)"
+     },
+     "url": "https://www.cna.com.tw/news/ahel/202612300163.aspx"
+    }
+   ],
+   "checked": "2027-01-02"
+  }
+ ]
+}
