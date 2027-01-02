@@ -167,8 +167,8 @@ CH = [
      [], [("<b>找不到雲朵按鈕？</b> 拿不到天氣資料時，按鈕不會出現。請確認有網路，等一下再看。", "<b>No cloud button?</b> It’s hidden when weather data isn’t available. Check your connection and try again later."),
           ("天氣需要網路。出發前先看好，山上可能打不開。", "Weather needs a connection. Check before you go.")]),
     ("routes", "🧭", "路線：匯入、規劃、貼齊步道", "Routes: import, plan, snap to trail", "planner", "路線規劃：依序點起點、停靠點、終點，自動沿步道計算", "Route planner: tap start, stops and end; the route follows real trails",
-     [("在 <b>路線</b> 分頁可以「匯入 GPX 路線」（免費；iPhone 可以用檔案 App、AirDrop、LINE 傳來的 GPX，Android 從手機裡的檔案選），或「規劃新路線（貼齊步道）」。<b>規劃路線（自己畫路線）是 Pro 功能</b>，月訂、年訂前 7 天免費。",
-       "In <b>Routes</b> you can import a GPX (free; on iPhone from Files, AirDrop or a chat app, on Android pick the file on your phone) or plan a new route that snaps to trails. <b>Route planning is a Pro feature</b> (7-day free trial on monthly and yearly plans)."),
+     [("在 <b>路線</b> 分頁可以「匯入 GPX 路線」（免費；iPhone 可以用檔案 App、AirDrop、LINE 傳來的 GPX，Android 按「匯入 GPX 路線」選檔案，或在檔案 App 直接點開 GPX），或「規劃新路線（貼齊步道）」。<b>規劃路線（自己畫路線）是 Pro 功能</b>，月訂、年訂前 7 天免費。",
+       "In <b>Routes</b> you can import a GPX (free; on iPhone from Files, AirDrop or a chat app, on Android tap the GPX import button and pick the file, or open the GPX from your file app) or plan a new route that snaps to trails. <b>Route planning is a Pro feature</b> (7-day free trial on monthly and yearly plans)."),
       ("<b>規劃路線</b>：在地圖上依序點 起點 → 停靠點 → 終點，App 會沿著 OpenStreetMap 的真實步道自動算出路線（離步道超過 300 公尺的點改用直線）。可以搜尋地名加入停靠點、按「原路返回」自動補上回程、在山屋設「這裡過夜」把行程分成第 1 天、第 2 天……，按「復原」撤銷上一步。",
        "<b>Plan a route</b>: tap start → stops → end and the app routes along real OpenStreetMap trails (points over 300 m from a trail are joined straight). Add stops by search, tap ‘Out & back’ to add the return leg, mark a hut as an overnight stop to split the trip into Day 1, Day 2…, and Undo the last step."),
       ("存好的路線會顯示距離、累積爬升、最高點與依你速度估計的時間；之後可以「編輯」再改。開始記錄時選這條路線，就會沿路提醒。",
@@ -265,10 +265,10 @@ CH = [
        "<b>Layer combos</b>: use NLSC aerial as the base and overlay Rudy Map at 50–70% opacity to see terrain and trails together — great for scree, landslides and treelines. Download both to use the combo offline."),
       ("<b>沿線下載</b>：選好路線後在離線地圖選「下載『路線名』沿線地圖」，只下載路線兩側的國土測繪圖，比下載整個畫面小很多。魯地圖是整個台灣一個檔，不用沿線下載。",
        "<b>Download along a route</b>: once a route is selected choose ‘Download along route’ — it gets NLSC maps beside the route only, far smaller than the whole view. Rudy Map is one file for all of Taiwan, so it needs no route download."),
-      ("<b>MBTiles 與自訂圖源</b>：iPhone 版可以匯入用電腦製作或別人分享的 .mbtiles 檔，用「檔案」App 或 AirDrop 開啟就會匯入；也可以在圖層頁加入自訂 XYZ 網址（必須是 https 並含 {z} {x} {y}）。請只使用你有權使用的圖源。",
-       "<b>MBTiles & custom sources</b>: on iPhone open a .mbtiles file from Files or AirDrop to import it, or add a custom XYZ URL (https with {z} {x} {y}) in Layers. Only use sources you’re allowed to."),
-      ("<b>GPX 進出</b>：在健行筆記、魯地圖網站或其他 App 下載的 GPX，iPhone 用「分享 → 山徑通」或檔案 App 開啟即可匯入，Android 在「路線」分頁選檔案匯入；自己的紀錄可「匯出 GPX」給 Strava、Garmin、隊友，或「存成路線」下次循跡。",
-       "<b>GPX in and out</b>: GPX files from hiking sites or other apps import on iPhone via Share → Trailbook or Files, and on Android by picking the file in Routes; export your own trips as GPX for Strava, Garmin or friends, or save them as routes to follow later."),
+      ("<b>MBTiles 與自訂圖源</b>：可以匯入用電腦製作或別人分享的 .mbtiles 地圖檔。iPhone 用「檔案」App 或 AirDrop 開啟就會匯入；Android 在圖層的離線地圖按「匯入 MBTiles 離線地圖檔」再選檔案。iPhone 版還可以在圖層頁加入自訂 XYZ 網址（必須是 https 並含 {z} {x} {y}）。請只使用你有權使用的圖源。",
+       "<b>MBTiles & custom sources</b>: import .mbtiles map files made on a computer or shared with you. iPhone: open the file from Files or AirDrop. Android: go to Layers → offline maps, tap the MBTiles import button and pick the file. On iPhone you can also add a custom XYZ URL (https with {z} {x} {y}) in Layers. Only use sources you’re allowed to."),
+      ("<b>GPX 進出</b>：在健行筆記、魯地圖網站或其他 App 下載的 GPX，iPhone 用「分享 → 山徑通」或檔案 App 開啟即可匯入，Android 在「路線」分頁按「匯入 GPX 路線」，或在檔案 App 直接點開；自己的紀錄可「匯出 GPX」給 Strava、Garmin、隊友，或「存成路線」下次循跡。",
+       "<b>GPX in and out</b>: GPX files from hiking sites or other apps import on iPhone via Share → Trailbook or Files, and on Android from the Routes tab or by opening the file in your file app; export your own trips as GPX for Strava, Garmin or friends, or save them as routes to follow later."),
       ("<b>座標輸入格式</b>：搜尋框支援 WGS84 十進位 <code>24.123, 121.456</code> 與 TWD97 <code>276653 2688169</code>（別人給你度分秒時，先換成十進位）。報案時長按左上座標可直接複製；TWD67 是近似換算，誤差約數公尺。",
        "<b>Coordinate formats</b>: search accepts decimal WGS84 <code>24.123, 121.456</code> and TWD97 <code>276653 2688169</code> (convert DMS to decimal first). Long-press the coordinates to copy them for rescuers; TWD67 is approximate (a few metres)."),
       ("<b>量距離找方向</b>：點地圖上的水源、岔路或山屋，會畫虛線並顯示直線距離與方位角，邊走邊更新；按「貼齊步道」就改成沿步道的實線與實際要走的距離；搭配「面向朝上」地圖方向更容易判斷要往哪走。",
@@ -504,7 +504,7 @@ def slides(L):
         add("feature", f"{ico} {t(L, tz, te)}", li(pts), img, t(L, cz, ce))
     add("feature", t(L, "🎓 進階技巧（一）地圖", "🎓 Pro tips (1) maps"), li([
         ("空照底圖＋疊加魯地圖（透明度 50–70%）", "Aerial base + Rudy Map overlay at 50–70%"), ("國土測繪圖只下載路線兩側，省空間", "Download NLSC maps along the route only"),
-        ("iPhone：匯入 MBTiles；也可加自訂 XYZ 圖源", "iPhone: import MBTiles; custom XYZ sources too"), ("GPX 進出：健行筆記、Strava、Garmin、隊友", "GPX in/out: hiking sites, Strava, Garmin, friends"),
+        ("匯入 MBTiles 離線地圖檔；iPhone 也可加自訂 XYZ 圖源", "Import MBTiles offline maps; iPhone also takes custom XYZ sources"), ("GPX 進出：健行筆記、Strava、Garmin、隊友", "GPX in/out: hiking sites, Strava, Garmin, friends"),
         ("點地圖量距離＋方位，面向朝上更好判斷", "Tap to measure distance & bearing; heading-up helps")]), "layers", t(L, "圖層：底圖＋疊加＋透明度", "Layers: base + overlay + opacity"))
     add("text", t(L, "🎓 進階技巧（二）記錄與安全", "🎓 Pro tips (2) recording & safety"), li([
         ("座標可輸入 WGS84 或 TWD97；長按座標複製給救難人員", "Type WGS84 or TWD97; long-press to copy for rescuers"),
